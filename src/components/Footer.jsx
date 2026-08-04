@@ -6,10 +6,10 @@ import { Github, Linkedin, Mail, Phone } from "lucide-react";
 const pageLinks = [
   { name: "Home", id: "home" },
   { name: "About", id: "about" },
-  { name: "Education", id: "education" },
-  { name: "Experience", id: "experience" },
-  { name: "Skills", id: "skills" },
   { name: "Projects", id: "projects" },
+  { name: "Experience", id: "experience" },
+  { name: "Education", id: "education" },
+  { name: "Skills", id: "skills" },
   { name: "Languages", id: "languages" },
   { name: "Contact", id: "contact" },
 ];

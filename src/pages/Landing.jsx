@@ -12,10 +12,10 @@ import { scrollToSection } from "@/utils/scroll";
 const sections = [
   { id: "home", Component: Home },
   { id: "about", Component: About },
-  { id: "education", Component: Education },
-  { id: "experience", Component: Experience },
-  { id: "skills", Component: Skills },
   { id: "projects", Component: Projects },
+  { id: "experience", Component: Experience },
+  { id: "education", Component: Education },
+  { id: "skills", Component: Skills },
   { id: "languages", Component: Certificates },
   { id: "contact", Component: Contact },
 ];
