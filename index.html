@@ -1,10 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("portfolio-theme");
+          if (t === "light" || t === "dark") {
+            document.documentElement.setAttribute("data-theme", t);
+            document.documentElement.style.colorScheme = t;
+          }
+        } catch (e) {}
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
     <meta name="theme-color" content="#000000" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="dark light" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -82,13 +93,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="/nabilchabab-portfolio/assets/index-Dza9IVks.js"></script>
-    <link rel="modulepreload" crossorigin href="/nabilchabab-portfolio/assets/ui-MtBZM-4Z.js">
-    <link rel="modulepreload" crossorigin href="/nabilchabab-portfolio/assets/animations-C2A07Ofu.js">
-    <link rel="modulepreload" crossorigin href="/nabilchabab-portfolio/assets/vendor-C-MDj0Rj.js">
+    <script type="module" crossorigin src="/nabilchabab-portfolio/assets/index-DLT34_A4.js"></script>
+    <link rel="modulepreload" crossorigin href="/nabilchabab-portfolio/assets/ui-C--ARC-7.js">
+    <link rel="modulepreload" crossorigin href="/nabilchabab-portfolio/assets/animations-D3Ar6wgZ.js">
+    <link rel="modulepreload" crossorigin href="/nabilchabab-portfolio/assets/vendor-BfKgosz9.js">
     <link rel="modulepreload" crossorigin href="/nabilchabab-portfolio/assets/webgl-CvCRX4L3.js">
-    <link rel="modulepreload" crossorigin href="/nabilchabab-portfolio/assets/data-BL1ijjDy.js">
-    <link rel="stylesheet" crossorigin href="/nabilchabab-portfolio/assets/index-C_2w95yv.css">
+    <link rel="modulepreload" crossorigin href="/nabilchabab-portfolio/assets/data-C-TGVNXv.js">
+    <link rel="stylesheet" crossorigin href="/nabilchabab-portfolio/assets/index-DHhz33ou.css">
   </head>
   <body>
     <div id="root"></div>
