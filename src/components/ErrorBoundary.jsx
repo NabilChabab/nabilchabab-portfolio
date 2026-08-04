@@ -21,15 +21,15 @@ class ErrorBoundary extends Component {
       return (
         <div className="min-h-screen flex items-center justify-center text-center px-4">
           <div>
-            <h2 className="text-2xl font-bold text-white mb-2">
+            <h2 className="text-2xl font-bold text-fg mb-2">
               Something went wrong
             </h2>
-            <p className="text-gray-400 mb-6">
+            <p className="text-muted mb-6">
               An unexpected error occurred. Please refresh the page.
             </p>
             <button
               onClick={() => this.setState({ hasError: false })}
-              className="px-6 py-3 bg-white text-black rounded-full font-medium hover:bg-gray-100 transition-colors"
+              className="px-6 py-3 bg-cta text-cta rounded-full font-medium hover:bg-cta-hover transition-colors"
             >
               Try again
             </button>

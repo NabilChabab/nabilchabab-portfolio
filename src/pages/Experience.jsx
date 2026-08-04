@@ -60,7 +60,7 @@ const Experience = () => {
       <AosText
         as="p"
         delay={80}
-        className="text-gray-400 mb-12 max-w-2xl text-base sm:text-lg"
+        className="text-muted mb-12 max-w-2xl text-base sm:text-lg"
       >
         Career path from internship to full-time — a clear timeline of roles
         and impact
@@ -68,7 +68,7 @@ const Experience = () => {
 
       <div className="relative">
         <div
-          className="absolute left-[11px] sm:left-[15px] top-3 bottom-3 w-px bg-gradient-to-b from-white via-white/40 to-white/10"
+          className="timeline-line absolute left-[11px] sm:left-[15px] top-3 bottom-3 w-px"
           aria-hidden="true"
         />
 
@@ -80,12 +80,12 @@ const Experience = () => {
                   <span
                     className={`relative flex h-3 w-3 sm:h-4 sm:w-4 items-center justify-center rounded-full border-2 ${
                       index === 0
-                        ? "border-white bg-white shadow-[0_0_16px_rgba(255,255,255,0.45)]"
-                        : "border-white/60 bg-black"
+                        ? "timeline-node-active"
+                        : "timeline-node"
                     }`}
                   >
                     {index === 0 && (
-                      <span className="absolute inset-0 rounded-full bg-white/30 animate-ping" />
+                      <span className="timeline-node-ping absolute inset-0 rounded-full animate-ping" />
                     )}
                   </span>
                 </div>
@@ -96,24 +96,24 @@ const Experience = () => {
                       <AosText
                         as="p"
                         delay={40}
-                        className="mb-1 text-xs font-medium uppercase tracking-[0.14em] text-gray-500"
+                        className="mb-1 text-xs font-medium uppercase tracking-[0.14em] text-muted-dim"
                       >
                         {exp.period}
                       </AosText>
                       <AosText
                         as="h3"
                         delay={80}
-                        className="text-xl sm:text-2xl font-bold text-white leading-tight"
+                        className="text-xl sm:text-2xl font-bold text-fg leading-tight"
                       >
                         {exp.title}
                       </AosText>
                       <AosText
                         as="p"
                         delay={120}
-                        className="mt-1 text-gray-400 text-sm sm:text-base"
+                        className="mt-1 text-muted text-sm sm:text-base"
                       >
                         {exp.company}
-                        <span className="mx-2 text-gray-600">·</span>
+                        <span className="mx-2 text-muted-dim">·</span>
                         {exp.type}
                       </AosText>
                     </div>
@@ -121,23 +121,23 @@ const Experience = () => {
                     <AosText
                       as="div"
                       delay={140}
-                      className="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-gray-400 sm:mt-1"
+                      className="inline-flex w-fit items-center gap-1.5 rounded-full border border-hairline bg-surface-2 px-3 py-1 text-xs text-muted sm:mt-1"
                     >
                       <MapPin className="h-3.5 w-3.5" />
                       {exp.location}
                     </AosText>
                   </div>
 
-                  <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5 backdrop-blur-sm">
+                  <div className="rounded-xl border border-hairline bg-surface p-4 sm:p-5 backdrop-blur-sm">
                     <ul className="space-y-3">
                       {exp.description.map((item, i) => (
                         <AosText
                           as="li"
                           key={item}
                           delay={160 + i * 50}
-                          className="flex items-start gap-3 text-gray-300 text-sm sm:text-[15px] leading-relaxed"
+                          className="flex items-start gap-3 text-muted-soft text-sm sm:text-[15px] leading-relaxed"
                         >
-                          <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-gray-500" />
+                          <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-dim" />
                           <span>{item}</span>
                         </AosText>
                       ))}

@@ -32,7 +32,7 @@ const NotFound = () => {
 
         <ScrollAnimation>
           <motion.h2
-            className="text-3xl md:text-4xl font-bold mb-4"
+            className="text-3xl md:text-4xl font-bold mb-4 text-fg"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
@@ -43,7 +43,7 @@ const NotFound = () => {
 
         <ScrollAnimation>
           <motion.p
-            className="text-gray-400 mb-8 text-lg"
+            className="text-muted mb-8 text-lg"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
@@ -61,7 +61,7 @@ const NotFound = () => {
           >
             <Link
               to="/"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black rounded-full font-medium hover:bg-gray-100 transition-colors group"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-cta text-cta rounded-full font-medium hover:bg-cta-hover transition-colors group"
             >
               <Home className="w-5 h-5 group-hover:scale-110 transition-transform" />
               <span>Back to Home</span>

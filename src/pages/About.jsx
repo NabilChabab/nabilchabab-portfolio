@@ -7,7 +7,7 @@ import { scrollToSection } from "@/utils/scroll";
 const achievements = [
   {
     icon: <Code2 className="w-6 h-6" />,
-    title: "5+ Projects",
+    title: "58+ Projects",
     description: "Web & mobile apps delivered end-to-end",
   },
   {
@@ -47,8 +47,8 @@ const About = () => {
           delay={0}
           className="mb-8 relative"
         >
-          <div className="absolute inset-0 rounded-full bg-white/10 blur-2xl scale-110" />
-          <div className="relative h-44 w-44 sm:h-56 sm:w-56 overflow-hidden rounded-full border-2 border-white/20 shadow-[0_0_40px_rgba(255,255,255,0.08)]">
+          <div className="absolute inset-0 rounded-full bg-ghost blur-2xl scale-110" />
+          <div className="relative h-44 w-44 sm:h-56 sm:w-56 overflow-hidden rounded-full border-2 border-hairline-stronger shadow-[0_0_40px_rgba(255,255,255,0.08)]">
             <img
               src={profileImg}
               alt="Nabil Chabab"
@@ -67,7 +67,7 @@ const About = () => {
           About Me
         </AosText>
 
-        <div className="space-y-4 max-w-2xl text-gray-300 leading-relaxed text-base sm:text-lg">
+        <div className="space-y-4 max-w-2xl text-muted-soft leading-relaxed text-base sm:text-lg">
           <AosText as="p" delay={140}>
             Hi! I&apos;m Nabil Chabab, a Software Developer focused on web and
             mobile products. I build applications end-to-end — from APIs and
@@ -100,9 +100,9 @@ const About = () => {
                 as="li"
                 key={fact}
                 delay={340 + i * 60}
-                className="flex items-center justify-center gap-2 text-gray-300"
+                className="flex items-center justify-center gap-2 text-muted-soft"
               >
-                <span className="w-1.5 h-1.5 bg-white rounded-full shrink-0" />
+                <span className="w-1.5 h-1.5 bg-dot rounded-full shrink-0" />
                 <span>{fact}</span>
               </AosText>
             ))}
@@ -118,14 +118,14 @@ const About = () => {
             href={cvPdf}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-3 bg-white text-black rounded-full font-medium hover:bg-gray-100 transition-colors"
+            className="px-6 py-3 bg-cta text-cta rounded-full font-medium hover:bg-cta-hover transition-colors"
           >
             Download CV
           </a>
           <button
             type="button"
             onClick={() => scrollToSection("skills")}
-            className="px-6 py-3 bg-white/10 text-white rounded-full font-medium hover:bg-white/20 transition-colors"
+            className="px-6 py-3 bg-ghost text-fg rounded-full font-medium hover:bg-ghost-hover transition-colors"
           >
             My Skills
           </button>
@@ -142,19 +142,19 @@ const About = () => {
         <div className="grid md:grid-cols-3 gap-6">
           {achievements.map((achievement, i) => (
             <ScrollAnimation key={achievement.title} delay={80 + i * 80} variant="scale">
-              <div className="bg-white/5 p-6 rounded-xl backdrop-blur-sm border border-white/5 flex flex-col items-center text-center">
-                <div className="text-white mb-4">{achievement.icon}</div>
+              <div className="bg-surface-3 p-6 rounded-xl backdrop-blur-sm border border-hairline-soft flex flex-col items-center text-center">
+                <div className="text-fg mb-4">{achievement.icon}</div>
                 <AosText
                   as="h4"
                   delay={120 + i * 80}
-                  className="text-xl font-semibold mb-2"
+                  className="text-xl font-semibold mb-2 text-fg"
                 >
                   {achievement.title}
                 </AosText>
                 <AosText
                   as="p"
                   delay={160 + i * 80}
-                  className="text-gray-400"
+                  className="text-muted"
                 >
                   {achievement.description}
                 </AosText>
@@ -178,10 +178,10 @@ const About = () => {
               key={interest}
               delay={i * 50}
               animation="zoom-in"
-              className="bg-white/5 px-4 py-3 rounded-full backdrop-blur-sm border border-white/5 flex items-center gap-2"
+              className="bg-surface-3 px-4 py-3 rounded-full backdrop-blur-sm border border-hairline-soft flex items-center gap-2"
             >
-              <Globe className="w-4 h-4 text-gray-400" />
-              <span className="text-gray-300 text-sm">{interest}</span>
+              <Globe className="w-4 h-4 text-muted" />
+              <span className="text-muted-soft text-sm">{interest}</span>
             </AosText>
           ))}
         </div>

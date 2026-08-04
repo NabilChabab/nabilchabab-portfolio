@@ -103,7 +103,7 @@ const Contact = () => {
       <div className="grid lg:grid-cols-[1fr,1.5fr] gap-8 sm:gap-12">
         <div className="space-y-6 sm:space-y-8">
           <ScrollAnimation delay={60}>
-            <div className="bg-gray-800/50 p-5 sm:p-6 rounded-xl backdrop-blur-sm">
+            <div className="bg-panel p-5 sm:p-6 rounded-xl backdrop-blur-sm">
               <AosText
                 as="h3"
                 delay={40}
@@ -117,28 +117,28 @@ const Contact = () => {
                     {info.link ? (
                       <a
                         href={info.link}
-                        className="flex items-center space-x-3 p-2 sm:p-3 rounded-lg hover:bg-white/5 transition-colors"
+                        className="flex items-center space-x-3 p-2 sm:p-3 rounded-lg hover:bg-surface-3 transition-colors"
                       >
-                        <div className="text-gray-400 group-hover:text-white transition-colors">
+                        <div className="text-muted group-hover:text-fg transition-colors">
                           {info.icon}
                         </div>
                         <div>
-                          <p className="text-xs sm:text-sm text-gray-400">
+                          <p className="text-xs sm:text-sm text-muted">
                             {info.label}
                           </p>
-                          <p className="text-sm sm:text-base text-white">
+                          <p className="text-sm sm:text-base text-fg">
                             {info.value}
                           </p>
                         </div>
                       </a>
                     ) : (
                       <div className="flex items-center space-x-3 p-2 sm:p-3">
-                        <div className="text-gray-400">{info.icon}</div>
+                        <div className="text-muted">{info.icon}</div>
                         <div>
-                          <p className="text-xs sm:text-sm text-gray-400">
+                          <p className="text-xs sm:text-sm text-muted">
                             {info.label}
                           </p>
-                          <p className="text-sm sm:text-base text-white">
+                          <p className="text-sm sm:text-base text-fg">
                             {info.value}
                           </p>
                         </div>
@@ -151,7 +151,7 @@ const Contact = () => {
           </ScrollAnimation>
 
           <ScrollAnimation delay={100}>
-            <div className="bg-gray-800/50 p-5 sm:p-6 rounded-xl backdrop-blur-sm">
+            <div className="bg-panel p-5 sm:p-6 rounded-xl backdrop-blur-sm">
               <AosText
                 as="h3"
                 delay={40}
@@ -166,12 +166,12 @@ const Contact = () => {
                     href={social.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors group flex-1 sm:flex-none justify-center sm:justify-start"
+                    className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-surface-3 rounded-lg hover:bg-ghost transition-colors group flex-1 sm:flex-none justify-center sm:justify-start"
                   >
-                    <span className="text-gray-400 group-hover:text-white transition-colors">
+                    <span className="text-muted group-hover:text-fg transition-colors">
                       {social.icon}
                     </span>
-                    <span className="text-gray-400 group-hover:text-white transition-colors text-sm">
+                    <span className="text-muted group-hover:text-fg transition-colors text-sm">
                       {social.label}
                     </span>
                   </a>
@@ -181,7 +181,7 @@ const Contact = () => {
           </ScrollAnimation>
 
           <ScrollAnimation delay={140}>
-            <div className="bg-gray-800/50 p-5 sm:p-6 rounded-xl backdrop-blur-sm">
+            <div className="bg-panel p-5 sm:p-6 rounded-xl backdrop-blur-sm">
               <AosText
                 as="h3"
                 delay={40}
@@ -189,7 +189,7 @@ const Contact = () => {
               >
                 Office Hours
               </AosText>
-              <div className="space-y-2 text-gray-400 text-sm sm:text-base">
+              <div className="space-y-2 text-muted text-sm sm:text-base">
                 <AosText as="p" delay={80}>
                   {OFFICE_HOURS.weekday}
                 </AosText>
@@ -205,11 +205,11 @@ const Contact = () => {
         </div>
 
         <ScrollAnimation delay={80} variant="scale">
-          <div className="bg-gray-800/50 p-6 sm:p-8 rounded-xl backdrop-blur-sm">
+          <div className="bg-panel p-6 sm:p-8 rounded-xl backdrop-blur-sm">
             <AosText
               as="h3"
               delay={40}
-              className="text-lg sm:text-xl font-semibold mb-6"
+              className="text-lg sm:text-xl font-semibold mb-6 text-fg"
             >
               Send a Message
             </AosText>
@@ -223,14 +223,14 @@ const Contact = () => {
                 <div>
                   <label
                     htmlFor="name"
-                    className="block text-sm font-medium mb-2"
+                    className="block text-sm font-medium mb-2 text-fg"
                   >
                     Name
                   </label>
                   <input
                     type="text"
                     id="name"
-                    className={`w-full px-4 py-2.5 rounded-lg bg-white/5 border ${errors.name ? "border-red-500" : "border-white/10"} focus:border-white/20 focus:ring-1 focus:ring-white/20 outline-none transition-colors text-sm sm:text-base`}
+                    className={`w-full px-4 py-2.5 rounded-lg bg-surface-3 border text-fg ${errors.name ? "border-red-500" : "border-hairline"} focus:border-hairline-stronger focus:ring-1 focus:ring-[color:var(--border-stronger)] outline-none transition-colors text-sm sm:text-base`}
                     value={formData.name}
                     onChange={handleChange("name")}
                   />
@@ -241,14 +241,14 @@ const Contact = () => {
                 <div>
                   <label
                     htmlFor="email"
-                    className="block text-sm font-medium mb-2"
+                    className="block text-sm font-medium mb-2 text-fg"
                   >
                     Email
                   </label>
                   <input
                     type="email"
                     id="email"
-                    className={`w-full px-4 py-2.5 rounded-lg bg-white/5 border ${errors.email ? "border-red-500" : "border-white/10"} focus:border-white/20 focus:ring-1 focus:ring-white/20 outline-none transition-colors text-sm sm:text-base`}
+                    className={`w-full px-4 py-2.5 rounded-lg bg-surface-3 border text-fg ${errors.email ? "border-red-500" : "border-hairline"} focus:border-hairline-stronger focus:ring-1 focus:ring-[color:var(--border-stronger)] outline-none transition-colors text-sm sm:text-base`}
                     value={formData.email}
                     onChange={handleChange("email")}
                   />
@@ -261,14 +261,14 @@ const Contact = () => {
               <div>
                 <label
                   htmlFor="subject"
-                  className="block text-sm font-medium mb-2"
+                  className="block text-sm font-medium mb-2 text-fg"
                 >
                   Subject
                 </label>
                 <input
                   type="text"
                   id="subject"
-                  className={`w-full px-4 py-2.5 rounded-lg bg-white/5 border ${errors.subject ? "border-red-500" : "border-white/10"} focus:border-white/20 focus:ring-1 focus:ring-white/20 outline-none transition-colors text-sm sm:text-base`}
+                  className={`w-full px-4 py-2.5 rounded-lg bg-surface-3 border text-fg ${errors.subject ? "border-red-500" : "border-hairline"} focus:border-hairline-stronger focus:ring-1 focus:ring-[color:var(--border-stronger)] outline-none transition-colors text-sm sm:text-base`}
                   value={formData.subject}
                   onChange={handleChange("subject")}
                 />
@@ -280,14 +280,14 @@ const Contact = () => {
               <div>
                 <label
                   htmlFor="message"
-                  className="block text-sm font-medium mb-2"
+                  className="block text-sm font-medium mb-2 text-fg"
                 >
                   Message
                 </label>
                 <textarea
                   id="message"
                   rows={5}
-                  className={`w-full px-4 py-2.5 rounded-lg bg-white/5 border ${errors.message ? "border-red-500" : "border-white/10"} focus:border-white/20 focus:ring-1 focus:ring-white/20 outline-none transition-colors resize-none text-sm sm:text-base`}
+                  className={`w-full px-4 py-2.5 rounded-lg bg-surface-3 border text-fg ${errors.message ? "border-red-500" : "border-hairline"} focus:border-hairline-stronger focus:ring-1 focus:ring-[color:var(--border-stronger)] outline-none transition-colors resize-none text-sm sm:text-base`}
                   value={formData.message}
                   onChange={handleChange("message")}
                 />
@@ -312,7 +312,7 @@ const Contact = () => {
 
               <button
                 type="submit"
-                className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-white text-black rounded-lg font-medium hover:bg-gray-100 transition-colors text-sm sm:text-base"
+                className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-cta text-cta rounded-lg font-medium hover:bg-cta-hover transition-colors text-sm sm:text-base"
               >
                 <Send className="w-4 h-4" />
                 Send Message

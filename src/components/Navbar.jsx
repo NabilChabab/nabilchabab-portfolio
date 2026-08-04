@@ -1,7 +1,8 @@
 import SearchDialog from "./SearchDialog";
+import ThemeToggle from "./ThemeToggle";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { scrollToSection } from "@/utils/scroll";
-import { Code2, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 const navLinks = [
@@ -50,7 +51,7 @@ const Navbar = () => {
       <div className="relative">
         <div
           className={`absolute inset-0 backdrop-blur-xl transition-colors duration-300 ${
-            scrolled ? "bg-black/70" : "bg-black/40"
+            scrolled ? "bg-chrome-strong" : "bg-chrome"
           }`}
         />
 
@@ -69,7 +70,7 @@ const Navbar = () => {
                   className="w-8 h-8 rounded-full object-cover"
                   aria-hidden="true"
                 />
-                <span className="text-xl font-bold text-white">Nabil</span>
+                <span className="text-xl font-bold text-fg">Nabil</span>
               </button>
             </div>
 
@@ -85,7 +86,7 @@ const Navbar = () => {
                   onClick={() => goTo(link.id)}
                   className={`nav-link flex items-center gap-1.5 ${
                     activeId === link.id
-                      ? "bg-white/15 backdrop-blur-sm text-white"
+                      ? "nav-link-active"
                       : ""
                   }`}
                   aria-current={activeId === link.id ? "true" : undefined}
@@ -94,15 +95,18 @@ const Navbar = () => {
                 </button>
               ))}
 
+              <ThemeToggle className="ml-1" />
+
               <div className="lg:hidden ml-1">
                 <SearchDialog iconOnly />
               </div>
             </div>
 
-            <div className="flex md:hidden items-center ml-auto">
+            <div className="flex md:hidden items-center ml-auto gap-0.5">
+              <ThemeToggle />
               <SearchDialog iconOnly />
               <button
-                className="p-2 text-gray-400 hover:text-white transition-colors"
+                className="p-2 text-muted hover:text-fg transition-colors"
                 onClick={() => setIsMenuOpen((prev) => !prev)}
                 aria-label={isMenuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={isMenuOpen}
@@ -118,16 +122,16 @@ const Navbar = () => {
         </div>
 
         {isMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 right-0 bg-black/70 backdrop-blur-xl">
+          <div className="md:hidden absolute top-full left-0 right-0 bg-chrome-strong backdrop-blur-xl">
             <div className="px-4 pt-2 pb-3 space-y-1">
               {navLinks.map((link) => (
                 <button
                   key={link.id}
                   type="button"
                   onClick={() => goTo(link.id)}
-                  className={`w-full text-left flex items-center gap-2 px-3 py-2 text-gray-400 hover:text-white transition-colors ${
+                  className={`w-full text-left flex items-center gap-2 px-3 py-2 text-muted hover:text-fg transition-colors ${
                     activeId === link.id
-                      ? "bg-white/10 backdrop-blur-sm text-white"
+                      ? "bg-ghost backdrop-blur-sm text-fg"
                       : ""
                   }`}
                   aria-current={activeId === link.id ? "true" : undefined}

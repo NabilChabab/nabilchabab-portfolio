@@ -2,12 +2,102 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+/* Dark = current design (defaults). Light remaps the same tokens. */
+:root,
+[data-theme="dark"] {
   color-scheme: dark;
+
+  --bg: #000000;
+  --fg: #ffffff;
+  --fg-soft: #f3f4f6;
+  --muted: #9ca3af;
+  --muted-soft: #d1d5db;
+  --muted-dim: #6b7280;
+
+  --surface: rgba(255, 255, 255, 0.03);
+  --surface-2: rgba(255, 255, 255, 0.04);
+  --surface-3: rgba(255, 255, 255, 0.05);
+  --surface-4: rgba(255, 255, 255, 0.1);
+  --surface-5: rgba(255, 255, 255, 0.15);
+
+  --border: rgba(255, 255, 255, 0.1);
+  --border-soft: rgba(255, 255, 255, 0.05);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --border-stronger: rgba(255, 255, 255, 0.2);
+  --border-strongest: rgba(255, 255, 255, 0.3);
+
+  --chrome: rgba(0, 0, 0, 0.4);
+  --chrome-mid: rgba(0, 0, 0, 0.5);
+  --chrome-strong: rgba(0, 0, 0, 0.7);
+  --chrome-heavy: rgba(0, 0, 0, 0.8);
+
+  --panel: rgba(31, 41, 55, 0.5);
+  --panel-hover: rgba(31, 41, 55, 0.7);
+  --panel-solid: #111827;
+
+  --cta-bg: #ffffff;
+  --cta-fg: #000000;
+  --cta-hover: #f3f4f6;
+  --ghost-bg: rgba(255, 255, 255, 0.1);
+  --ghost-hover: rgba(255, 255, 255, 0.2);
+
+  --rays: #ffffff;
+  --rays-glow: rgba(255, 255, 255, 0.12);
+  --rays-glow-soft: rgba(255, 255, 255, 0.04);
+  --gradient-from: #ffffff;
+  --gradient-to: #6b7280;
+
+  --green: #22c55e;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --fg: #09090b;
+  --fg-soft: #18181b;
+  --muted: #71717a;
+  --muted-soft: #52525b;
+  --muted-dim: #a1a1aa;
+
+  --surface: #ffffff;
+  --surface-2: #ffffff;
+  --surface-3: rgba(0, 0, 0, 0.03);
+  --surface-4: rgba(0, 0, 0, 0.05);
+  --surface-5: rgba(0, 0, 0, 0.08);
+
+  --border: rgba(0, 0, 0, 0.1);
+  --border-soft: rgba(0, 0, 0, 0.06);
+  --border-strong: rgba(0, 0, 0, 0.12);
+  --border-stronger: rgba(0, 0, 0, 0.18);
+  --border-strongest: rgba(0, 0, 0, 0.25);
+
+  --chrome: rgba(255, 255, 255, 0.85);
+  --chrome-mid: rgba(255, 255, 255, 0.92);
+  --chrome-strong: rgba(255, 255, 255, 0.96);
+  --chrome-heavy: #ffffff;
+
+  --panel: #ffffff;
+  --panel-hover: #ffffff;
+  --panel-solid: #ffffff;
+
+  --cta-bg: #09090b;
+  --cta-fg: #ffffff;
+  --cta-hover: #27272a;
+  --ghost-bg: rgba(0, 0, 0, 0.04);
+  --ghost-hover: rgba(0, 0, 0, 0.08);
+
+  --rays: #ffffff;
+  --rays-glow: transparent;
+  --rays-glow-soft: transparent;
+  --gradient-from: #09090b;
+  --gradient-to: #71717a;
+
+  --green: #16a34a;
 }
 
 * {
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
 }
 
 html {
@@ -22,30 +112,52 @@ html {
 }
 
 body {
-  @apply text-gray-100;
-  background-color: #000;
+  color: var(--fg-soft);
+  background-color: var(--bg);
   overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .gradient-text {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-500;
+  background-image: linear-gradient(
+    to right,
+    var(--gradient-from),
+    var(--gradient-to)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .nav-link {
-  @apply relative px-3 py-2 text-sm text-gray-400 hover:text-white transition-colors rounded-lg hover:bg-white/[0.05];
+  @apply relative px-3 py-2 text-sm transition-colors rounded-lg;
+  color: var(--muted);
+}
+
+.nav-link:hover {
+  color: var(--fg);
+  background-color: var(--surface-3);
+}
+
+.nav-link-active {
+  color: var(--fg);
+  background-color: var(--surface-5);
+  backdrop-filter: blur(8px);
 }
 
 .canvas-container {
   @apply fixed inset-0 -z-10;
-  background: radial-gradient(circle at 50% 0%,
-      rgba(0, 0, 0, 0) 6%,
-      rgba(0, 0, 0, 0.8) 45%);
+  background: radial-gradient(
+    circle at 50% 0%,
+    transparent 6%,
+    color-mix(in srgb, var(--bg) 80%, transparent) 45%
+  );
 }
 
 .gradient-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, var(--border-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-soft) 1px, transparent 1px);
   background-size: 60px 60px;
   mask-image: radial-gradient(circle at 50% 0%, white 20%, transparent 70%);
 }
@@ -56,18 +168,33 @@ body {
   inset: 0;
   z-index: 0;
   --size: 600px;
-  --spotlight: radial-gradient(var(--size) var(--size) at center,
-      rgba(0, 0, 0, 0),
-      rgba(0, 0, 0, 1) 100%);
+  --spotlight: radial-gradient(
+    var(--size) var(--size) at center,
+    transparent,
+    var(--bg) 100%
+  );
   mask-image: var(--spotlight);
   -webkit-mask-image: var(--spotlight);
-  background: radial-gradient(300px 300px at center,
-      rgba(255, 255, 255, 0.05),
-      transparent 100%);
+  background: radial-gradient(
+    300px 300px at center,
+    var(--surface-3),
+    transparent 100%
+  );
 }
 
 .cursor-copy {
-  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'></path><rect x='8' y='2' width='8' height='4' rx='1' ry='1'></rect></svg>") 12 12, pointer;
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'></path><rect x='8' y='2' width='8' height='4' rx='1' ry='1'></rect></svg>")
+      12 12,
+    pointer;
+}
+
+[data-theme="light"] body,
+[data-theme="light"] .bg-page {
+  background-color: #ffffff !important;
+}
+
+[data-theme="light"] .light-rays-container {
+  display: none;
 }
 
 .light-rays-container {
@@ -78,9 +205,201 @@ body {
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse 80% 42% at 50% -12%,
+      var(--rays-glow) 0%,
+      var(--rays-glow-soft) 40%,
+      transparent 68%
+    ),
+    var(--bg);
+}
+
+.light-rays-container canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .app-content {
   position: relative;
   z-index: 1;
+}
+
+.timeline-line {
+  background: linear-gradient(
+    to bottom,
+    var(--fg),
+    color-mix(in srgb, var(--fg) 40%, transparent),
+    color-mix(in srgb, var(--fg) 10%, transparent)
+  );
+}
+
+.timeline-node {
+  border-color: color-mix(in srgb, var(--fg) 60%, transparent);
+  background-color: var(--bg);
+}
+
+.timeline-node-active {
+  border-color: var(--fg);
+  background-color: var(--fg);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--fg) 45%, transparent);
+}
+
+.timeline-node-ping {
+  background-color: color-mix(in srgb, var(--fg) 30%, transparent);
+}
+
+/* Theme utility layer — dark values match existing look */
+@layer utilities {
+  .bg-page {
+    background-color: var(--bg);
+  }
+  .bg-surface {
+    background-color: var(--surface);
+  }
+  .bg-surface-2 {
+    background-color: var(--surface-2);
+  }
+  .bg-surface-3 {
+    background-color: var(--surface-3);
+  }
+  .bg-surface-4 {
+    background-color: var(--surface-4);
+  }
+  .bg-surface-5 {
+    background-color: var(--surface-5);
+  }
+  .bg-chrome {
+    background-color: var(--chrome);
+  }
+  .bg-chrome-mid {
+    background-color: var(--chrome-mid);
+  }
+  .bg-chrome-strong {
+    background-color: var(--chrome-strong);
+  }
+  .bg-chrome-heavy {
+    background-color: var(--chrome-heavy);
+  }
+  .bg-panel {
+    background-color: var(--panel);
+  }
+  .bg-panel-hover {
+    background-color: var(--panel-hover);
+  }
+  .bg-panel-solid {
+    background-color: var(--panel-solid);
+  }
+  .bg-cta {
+    background-color: var(--cta-bg);
+  }
+  .bg-cta-hover {
+    background-color: var(--cta-hover);
+  }
+  .bg-ghost {
+    background-color: var(--ghost-bg);
+  }
+  .bg-ghost-hover {
+    background-color: var(--ghost-hover);
+  }
+  .bg-dot {
+    background-color: var(--fg);
+  }
+
+  .text-fg {
+    color: var(--fg);
+  }
+  .text-fg-soft {
+    color: var(--fg-soft);
+  }
+  .text-muted {
+    color: var(--muted);
+  }
+  .text-muted-soft {
+    color: var(--muted-soft);
+  }
+  .text-muted-dim {
+    color: var(--muted-dim);
+  }
+  .text-cta {
+    color: var(--cta-fg);
+  }
+  .text-success {
+    color: var(--green);
+  }
+
+  .border-hairline {
+    border-color: var(--border);
+  }
+  .border-hairline-soft {
+    border-color: var(--border-soft);
+  }
+  .border-hairline-strong {
+    border-color: var(--border-strong);
+  }
+  .border-hairline-stronger {
+    border-color: var(--border-stronger);
+  }
+  .border-hairline-strongest {
+    border-color: var(--border-strongest);
+  }
+
+  .border-t-fg {
+    border-top-color: var(--fg);
+  }
+  .border-t-muted {
+    border-top-color: var(--muted);
+  }
+
+  .hover\:bg-surface:hover {
+    background-color: var(--surface);
+  }
+  .hover\:bg-surface-2:hover {
+    background-color: var(--surface-2);
+  }
+  .hover\:bg-surface-3:hover {
+    background-color: var(--surface-3);
+  }
+  .hover\:bg-surface-4:hover {
+    background-color: var(--surface-4);
+  }
+  .hover\:bg-surface-5:hover {
+    background-color: var(--surface-5);
+  }
+  .hover\:bg-panel-hover:hover {
+    background-color: var(--panel-hover);
+  }
+  .hover\:bg-cta:hover {
+    background-color: var(--cta-bg);
+  }
+  .hover\:bg-cta-hover:hover {
+    background-color: var(--cta-hover);
+  }
+  .hover\:bg-ghost-hover:hover {
+    background-color: var(--ghost-hover);
+  }
+  .hover\:text-fg:hover {
+    color: var(--fg);
+  }
+  .hover\:text-cta:hover {
+    color: var(--cta-fg);
+  }
+  .hover\:text-muted:hover {
+    color: var(--muted);
+  }
+  .hover\:border-hairline-strong:hover {
+    border-color: var(--border-strong);
+  }
+  .hover\:border-hairline-stronger:hover {
+    border-color: var(--border-stronger);
+  }
+  .hover\:border-hairline-strongest:hover {
+    border-color: var(--border-strongest);
+  }
+  .group:hover .group-hover\:text-fg {
+    color: var(--fg);
+  }
 }

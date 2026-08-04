@@ -55,7 +55,7 @@ const Certificates = () => {
       <div className="grid md:grid-cols-3 gap-6 mb-16">
         {languages.map((lang, index) => (
           <StaggerItem key={lang.id} index={index}>
-            <div className="bg-gray-800/50 p-6 rounded-lg backdrop-blur-sm hover:bg-gray-800/70 transition-all border border-white/5 h-full">
+            <div className="bg-panel p-6 rounded-lg backdrop-blur-sm hover:bg-panel-hover transition-all border border-hairline-soft h-full">
               <AosText as="h3" delay={40} className="text-xl font-semibold mb-2">
                 {lang.title}
               </AosText>
@@ -63,11 +63,11 @@ const Certificates = () => {
                 as="span"
                 delay={80}
                 animation="zoom-in"
-                className="inline-block px-3 py-1 text-sm bg-white/10 rounded-full mb-3"
+                className="inline-block px-3 py-1 text-sm bg-ghost rounded-full mb-3"
               >
                 {lang.level}
               </AosText>
-              <AosText as="p" delay={120} className="text-gray-300 text-sm">
+              <AosText as="p" delay={120} className="text-muted-soft text-sm">
                 {lang.description}
               </AosText>
             </div>
@@ -86,7 +86,7 @@ const Certificates = () => {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {softSkills.map((skill, index) => (
           <StaggerItem key={skill} index={index} variant="scale">
-            <div className="bg-white/5 p-4 rounded-xl backdrop-blur-sm text-center text-gray-300 hover:bg-white/10 transition-colors border border-white/5">
+            <div className="bg-surface-3 p-4 rounded-xl backdrop-blur-sm text-center text-muted-soft hover:bg-ghost transition-colors border border-hairline-soft">
               {skill}
             </div>
           </StaggerItem>

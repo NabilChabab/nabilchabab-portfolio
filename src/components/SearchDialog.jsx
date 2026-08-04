@@ -81,7 +81,7 @@ const SearchDialog = ({ iconOnly = false }) => {
       return (
         <button
           onClick={() => setIsOpen(true)}
-          className="p-2 text-gray-400 hover:text-white transition-colors"
+          className="p-2 text-muted hover:text-fg transition-colors"
           aria-label="Open search"
         >
           <Search className="w-5 h-5" />
@@ -92,13 +92,13 @@ const SearchDialog = ({ iconOnly = false }) => {
     return (
       <button
         onClick={() => setIsOpen(true)}
-        className="flex items-center justify-between gap-2 px-4 py-1.5 w-56 lg:w-72 xl:w-80 text-gray-400 hover:text-white transition-colors bg-white/10 hover:bg-white/15 rounded-lg border border-white/10 hover:border-white/20"
+        className="flex items-center justify-between gap-2 px-4 py-1.5 w-56 lg:w-72 xl:w-80 text-muted hover:text-fg transition-colors bg-ghost hover:bg-surface-5 rounded-lg border border-hairline hover:border-hairline-stronger"
       >
         <span className="flex items-center gap-2">
           <Search className="w-4 h-4 flex-shrink-0" />
           <span className="text-sm">Search ...</span>
         </span>
-        <span className="flex items-center gap-0.5 px-1.5 py-0.5 text-xs bg-white/10 rounded flex-shrink-0">
+        <span className="flex items-center gap-0.5 px-1.5 py-0.5 text-xs bg-ghost rounded flex-shrink-0">
           {mac ? (
             <>
               <Command className="w-3 h-3" />
@@ -116,29 +116,29 @@ const SearchDialog = ({ iconOnly = false }) => {
     <div className="fixed inset-0 z-50 overflow-y-auto">
       <div className="min-h-screen px-4 text-center">
         <div
-          className="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
+          className="fixed inset-0 bg-chrome-mid backdrop-blur-sm transition-opacity"
           onClick={() => setIsOpen(false)}
         />
         <div className="inline-block w-full max-w-2xl mt-24 text-left align-middle transition-all transform">
-          <div className="relative bg-gray-900 rounded-xl shadow-2xl">
-            <div className="flex items-center px-4 border-b border-white/10">
-              <Search className="w-5 h-5 text-gray-400" />
+          <div className="relative bg-panel-solid rounded-xl shadow-2xl">
+            <div className="flex items-center px-4 border-b border-hairline">
+              <Search className="w-5 h-5 text-muted" />
               <input
                 type="text"
                 placeholder="Search sections..."
-                className="w-full px-4 py-4 text-white bg-transparent border-0 focus:outline-none focus:ring-0"
+                className="w-full px-4 py-4 text-fg bg-transparent border-0 focus:outline-none focus:ring-0"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 autoFocus
               />
-              <div className="flex items-center px-1.5 py-0.5 text-xs text-gray-400 bg-white/10 rounded">
+              <div className="flex items-center px-1.5 py-0.5 text-xs text-muted bg-ghost rounded">
                 <span>Esc</span>
               </div>
             </div>
 
             <div className="max-h-[60vh] overflow-y-auto">
               {results.length === 0 ? (
-                <div className="p-4 text-sm text-gray-400">
+                <div className="p-4 text-sm text-muted">
                   No results found.
                 </div>
               ) : (
@@ -146,8 +146,8 @@ const SearchDialog = ({ iconOnly = false }) => {
                   {results.map((result, index) => (
                     <button
                       key={result.path}
-                      className={`w-full px-4 py-3 text-left hover:bg-white/5 flex items-center justify-between ${
-                        index === selectedIndex ? "bg-white/10" : ""
+                      className={`w-full px-4 py-3 text-left hover:bg-surface-3 flex items-center justify-between ${
+                        index === selectedIndex ? "bg-ghost" : ""
                       }`}
                       onClick={() => {
                         goToResult(result.path);
@@ -155,15 +155,15 @@ const SearchDialog = ({ iconOnly = false }) => {
                       }}
                     >
                       <div>
-                        <div className="text-white font-medium">
+                        <div className="text-fg font-medium">
                           {result.title}
                         </div>
-                        <div className="text-sm text-gray-400">
+                        <div className="text-sm text-muted">
                           {result.description}
                         </div>
                       </div>
                       <ArrowRight
-                        className={`w-4 h-4 text-gray-400 ${
+                        className={`w-4 h-4 text-muted ${
                           index === selectedIndex ? "opacity-100" : "opacity-0"
                         }`}
                       />

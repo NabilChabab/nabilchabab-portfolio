@@ -150,36 +150,36 @@ const Skills = () => {
       <AosText
         as="p"
         delay={80}
-        className="text-gray-400 mb-10 max-w-2xl text-base sm:text-lg"
+        className="text-muted mb-10 max-w-2xl text-base sm:text-lg"
       >
         Languages, frameworks, and tools I use to build web and mobile
         products
       </AosText>
 
-      <div className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm overflow-hidden">
+      <div className="rounded-2xl border border-hairline bg-surface backdrop-blur-sm overflow-hidden">
         {skills.map((skillGroup, index) => (
           <StaggerItem key={skillGroup.category} index={index} variant="fade">
             <div
               className={`grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-4 sm:gap-8 px-5 sm:px-8 py-5 sm:py-6 ${
-                index !== skills.length - 1 ? "border-b border-white/10" : ""
+                index !== skills.length - 1 ? "border-b border-hairline" : ""
               }`}
             >
               <div className="flex items-center gap-3 sm:items-start sm:pt-1">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-white">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ghost text-fg">
                   {skillGroup.icon}
                 </span>
                 <div>
                   <AosText
                     as="h3"
                     delay={40}
-                    className="text-sm font-semibold tracking-wide text-white uppercase sm:normal-case sm:text-base sm:tracking-normal"
+                    className="text-sm font-semibold tracking-wide text-fg uppercase sm:normal-case sm:text-base sm:tracking-normal"
                   >
                     {skillGroup.category}
                   </AosText>
                   <AosText
                     as="p"
                     delay={80}
-                    className="hidden sm:block text-xs text-gray-500 mt-0.5"
+                    className="hidden sm:block text-xs text-muted-dim mt-0.5"
                   >
                     {skillGroup.items.length} skills
                   </AosText>
@@ -193,9 +193,9 @@ const Skills = () => {
                     key={skill.name}
                     delay={60 + i * 40}
                     animation="zoom-in"
-                    className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3.5 text-sm text-gray-300 transition-colors hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
+                    className="inline-flex h-10 items-center gap-2 rounded-lg border border-hairline bg-surface-2 px-3.5 text-sm text-muted-soft transition-colors hover:border-hairline-stronger hover:bg-surface-4 hover:text-fg"
                   >
-                    <span className="flex h-4 w-4 shrink-0 items-center justify-center text-gray-400 [&>svg]:h-3.5 [&>svg]:w-3.5">
+                    <span className="flex h-4 w-4 shrink-0 items-center justify-center text-muted [&>svg]:h-3.5 [&>svg]:w-3.5">
                       {skill.icon}
                     </span>
                     {skill.name}

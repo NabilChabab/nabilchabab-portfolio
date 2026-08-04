@@ -5,4 +5,5 @@ export { default as Loading } from "./Loading";
 export { default as Navbar } from "./Navbar";
 export { ScrollAnimation, Stagger, StaggerItem, AosText } from "./ScrollAnimation";
 export { default as SearchDialog } from "./SearchDialog";
+export { default as ThemeToggle } from "./ThemeToggle";
 export * from "./TechLogos";

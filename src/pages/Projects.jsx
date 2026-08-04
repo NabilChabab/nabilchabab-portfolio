@@ -68,14 +68,14 @@ const projects = [
 ];
 
 const iconBtn =
-  "inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/35 text-white backdrop-blur-md transition-colors hover:bg-white hover:text-black";
+  "inline-flex h-9 w-9 items-center justify-center rounded-full border border-hairline-strong bg-chrome text-fg backdrop-blur-md transition-colors hover:bg-cta hover:text-cta";
 
 const ProjectLinks = ({ project, onPreview }) => (
   <div className="flex flex-wrap items-center gap-2">
     <button
       type="button"
       onClick={() => onPreview(project)}
-      className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 text-sm text-gray-300 transition-all hover:border-white/30 hover:bg-white hover:text-black"
+      className="inline-flex h-10 items-center gap-2 rounded-full border border-hairline-strong bg-surface-2 px-4 text-sm text-muted-soft transition-all hover:border-hairline-strongest hover:bg-cta hover:text-cta"
     >
       <Eye className="h-4 w-4" />
       Preview
@@ -85,7 +85,7 @@ const ProjectLinks = ({ project, onPreview }) => (
         href={project.github}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 text-sm text-gray-300 transition-all hover:border-white/30 hover:bg-white hover:text-black"
+        className="inline-flex h-10 items-center gap-2 rounded-full border border-hairline-strong bg-surface-2 px-4 text-sm text-muted-soft transition-all hover:border-hairline-strongest hover:bg-cta hover:text-cta"
       >
         <Github className="h-4 w-4" />
         Code
@@ -96,7 +96,7 @@ const ProjectLinks = ({ project, onPreview }) => (
         href={project.live}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 text-sm text-gray-300 transition-all hover:border-white/30 hover:bg-white hover:text-black"
+        className="inline-flex h-10 items-center gap-2 rounded-full border border-hairline-strong bg-surface-2 px-4 text-sm text-muted-soft transition-all hover:border-hairline-strongest hover:bg-cta hover:text-cta"
       >
         Live
         <ArrowUpRight className="h-4 w-4" />
@@ -113,7 +113,7 @@ const TagList = ({ tags, delayBase = 0 }) => (
         key={tag}
         delay={delayBase + i * 30}
         animation="zoom-in"
-        className="inline-flex h-8 items-center rounded-full border border-white/10 bg-white/[0.04] px-3 text-xs text-gray-300"
+        className="inline-flex h-8 items-center rounded-full border border-hairline bg-surface-2 px-3 text-xs text-muted-soft"
       >
         {tag}
       </AosText>
@@ -145,17 +145,17 @@ const PreviewModal = ({ project, onClose }) => {
     >
       <button
         type="button"
-        className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+        className="absolute inset-0 bg-chrome-heavy backdrop-blur-sm"
         onClick={onClose}
         aria-label="Close preview"
       />
-      <div className="relative z-10 w-full max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl">
-        <div className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-3 sm:px-5">
+      <div className="relative z-10 w-full max-w-5xl overflow-hidden rounded-2xl border border-hairline-strong bg-panel-solid shadow-2xl">
+        <div className="flex items-center justify-between gap-4 border-b border-hairline px-4 py-3 sm:px-5">
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-white">
+            <p className="truncate text-sm font-semibold text-fg">
               {project.title}
             </p>
-            <p className="truncate text-xs text-gray-400">Project preview</p>
+            <p className="truncate text-xs text-muted">Project preview</p>
           </div>
           <div className="flex shrink-0 items-center gap-2">
             {project.github && (
@@ -190,7 +190,7 @@ const PreviewModal = ({ project, onClose }) => {
             </button>
           </div>
         </div>
-        <div className="max-h-[75vh] overflow-auto bg-black">
+        <div className="max-h-[75vh] overflow-auto bg-page">
           <img
             src={project.image}
             alt={`${project.title} preview`}
@@ -214,14 +214,14 @@ const Projects = () => {
       <AosText
         as="p"
         delay={80}
-        className="text-gray-400 mb-12 max-w-2xl text-base sm:text-lg"
+        className="text-muted mb-12 max-w-2xl text-base sm:text-lg"
       >
         Selected web and mobile products — from real estate and health to
         tourism and mobility
       </AosText>
 
       <StaggerItem index={0} variant="up">
-        <article className="group relative mb-8 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm transition-colors hover:border-white/20">
+        <article className="group relative mb-8 overflow-hidden rounded-2xl border border-hairline bg-surface backdrop-blur-sm transition-colors hover:border-hairline-stronger">
           <div className="grid lg:grid-cols-2">
             <div className="relative aspect-[16/11] lg:aspect-auto lg:min-h-[360px] overflow-hidden">
               <img
@@ -231,7 +231,7 @@ const Projects = () => {
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-black/20 lg:to-black/60" />
-              <span className="absolute left-5 top-5 inline-flex h-9 items-center rounded-full border border-white/20 bg-black/40 px-3 text-xs font-medium tracking-wider text-white backdrop-blur-md">
+              <span className="absolute left-5 top-5 inline-flex h-9 items-center rounded-full border border-hairline-stronger bg-chrome px-3 text-xs font-medium tracking-wider text-fg backdrop-blur-md">
                 01 · Featured
               </span>
               <div className="absolute right-5 top-5 flex items-center gap-2">
@@ -261,14 +261,14 @@ const Projects = () => {
               <AosText
                 as="h3"
                 delay={60}
-                className="text-2xl sm:text-3xl font-bold text-white mb-3"
+                className="text-2xl sm:text-3xl font-bold text-fg mb-3"
               >
                 {featured.title}
               </AosText>
               <AosText
                 as="p"
                 delay={100}
-                className="text-gray-400 text-sm sm:text-base leading-relaxed mb-6"
+                className="text-muted text-sm sm:text-base leading-relaxed mb-6"
               >
                 {featured.description}
               </AosText>
@@ -286,7 +286,7 @@ const Projects = () => {
           const number = String(index + 2).padStart(2, "0");
           return (
             <StaggerItem key={project.id} variant="up" index={index + 1}>
-              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm transition-all duration-500 hover:border-white/20 hover:bg-white/[0.05]">
+              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-hairline bg-surface backdrop-blur-sm transition-all duration-500 hover:border-hairline-stronger hover:bg-surface-3">
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <img
                     src={project.image}
@@ -295,7 +295,7 @@ const Projects = () => {
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
-                  <span className="absolute left-4 top-4 inline-flex h-8 items-center rounded-full border border-white/15 bg-black/35 px-2.5 text-[11px] font-medium tracking-wider text-white/90 backdrop-blur-md">
+                  <span className="absolute left-4 top-4 inline-flex h-8 items-center rounded-full border border-hairline-strong bg-chrome px-2.5 text-[11px] font-medium tracking-wider text-fg backdrop-blur-md">
                     {number}
                   </span>
                   <div className="absolute right-4 top-4 flex items-center gap-2">
@@ -326,14 +326,14 @@ const Projects = () => {
                     <AosText
                       as="h3"
                       delay={60}
-                      className="text-xl font-semibold text-white"
+                      className="text-xl font-semibold text-fg"
                     >
                       {project.title}
                     </AosText>
                     <button
                       type="button"
                       onClick={() => setPreview(project)}
-                      className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-gray-400 transition-colors hover:border-white/30 hover:text-white"
+                      className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-hairline text-muted transition-colors hover:border-hairline-strongest hover:text-fg"
                       aria-label={`Preview ${project.title}`}
                     >
                       <Eye className="h-4 w-4" />
@@ -343,7 +343,7 @@ const Projects = () => {
                   <AosText
                     as="p"
                     delay={100}
-                    className="mb-5 flex-1 text-sm leading-relaxed text-gray-400 line-clamp-3"
+                    className="mb-5 flex-1 text-sm leading-relaxed text-muted line-clamp-3"
                   >
                     {project.description}
                   </AosText>

@@ -74,14 +74,14 @@ const Education = () => {
       <div className="space-y-12">
         {educationData.map((edu, index) => (
           <ScrollAnimation key={edu.id} delay={index * 80}>
-            <div className="relative bg-gray-800/50 rounded-xl overflow-hidden backdrop-blur-sm hover:bg-gray-800/70 transition-all border border-white/5">
+            <div className="relative bg-panel rounded-xl overflow-hidden backdrop-blur-sm hover:bg-panel-hover transition-all border border-hairline-soft">
               <AosText
                 as="div"
                 delay={40}
-                className="absolute top-0 right-0 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-bl-xl flex items-center gap-2 z-10"
+                className="absolute top-0 right-0 bg-ghost backdrop-blur-sm px-4 py-2 rounded-bl-xl flex items-center gap-2 z-10"
               >
-                <Calendar className="w-4 h-4 text-gray-300" />
-                <span className="text-gray-300">{edu.duration}</span>
+                <Calendar className="w-4 h-4 text-muted-soft" />
+                <span className="text-muted-soft">{edu.duration}</span>
               </AosText>
 
               <div className="grid md:grid-cols-[350px,1fr]">
@@ -99,7 +99,7 @@ const Education = () => {
                       <AosText
                         as="h3"
                         delay={60}
-                        className="text-xl font-bold mb-2"
+                        className="text-xl font-bold mb-2 text-white"
                       >
                         {edu.school}
                       </AosText>
@@ -129,14 +129,14 @@ const Education = () => {
                     delay={80}
                     className="flex items-center gap-2 mb-4"
                   >
-                    <BookOpen className="w-5 h-5 text-gray-400" />
-                    <h4 className="text-lg font-semibold">{edu.degree}</h4>
+                    <BookOpen className="w-5 h-5 text-muted" />
+                    <h4 className="text-lg font-semibold text-fg">{edu.degree}</h4>
                   </AosText>
 
                   <AosText
                     as="div"
                     delay={120}
-                    className="flex items-start gap-2 text-gray-300 mb-6"
+                    className="flex items-start gap-2 text-muted-soft mb-6"
                   >
                     <FileText className="w-5 h-5 mt-1 flex-shrink-0" />
                     <p className="text-sm leading-relaxed">{edu.description}</p>
@@ -150,7 +150,7 @@ const Education = () => {
                           key={course}
                           delay={160 + i * 40}
                           animation="zoom-in"
-                          className="px-3 py-1 bg-white/10 rounded-full text-sm"
+                          className="px-3 py-1 bg-ghost rounded-full text-sm"
                         >
                           {course}
                         </AosText>
@@ -166,7 +166,7 @@ const Education = () => {
                           key={subject}
                           delay={160 + i * 40}
                           animation="zoom-in"
-                          className="px-3 py-1 bg-white/10 rounded-full text-sm"
+                          className="px-3 py-1 bg-ghost rounded-full text-sm"
                         >
                           {subject}
                         </AosText>

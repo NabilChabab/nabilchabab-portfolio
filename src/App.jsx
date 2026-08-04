@@ -5,6 +5,7 @@ import {
   Loading,
   Navbar,
 } from "@/components/index";
+import { ThemeProvider, useTheme } from "@/context/ThemeContext";
 import { useSEO } from "@/hooks/useSEO";
 import Landing from "@/pages/Landing";
 import AOS from "aos";
@@ -14,6 +15,7 @@ import { BrowserRouter } from "react-router-dom";
 
 function AppLayout() {
   useSEO();
+  const { isDark } = useTheme();
 
   useEffect(() => {
     AOS.init({
@@ -23,17 +25,13 @@ function AppLayout() {
       offset: 0,
       delay: 0,
       mirror: false,
-      // Let React paint [data-aos] nodes before AOS scans them
       startEvent: "DOMContentLoaded",
     });
 
-    // Above-the-fold fix: force initial (hidden) state to paint, then animate.
-    // Without this, hero elements get aos-animate in the same frame and never transition.
     const playAboveFold = () => {
       document.querySelectorAll("[data-aos]").forEach((el) => {
         el.classList.remove("aos-animate");
       });
-      // Force layout so opacity:0 / translate apply before we re-trigger
       void document.body.offsetHeight;
       requestAnimationFrame(() => {
         AOS.refresh();
@@ -50,11 +48,18 @@ function AppLayout() {
     };
   }, []);
 
+  useEffect(() => {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", isDark ? "#000000" : "#ffffff");
+  }, [isDark]);
+
   return (
-    <div className="min-h-screen flex flex-col">
-      <ErrorBoundary fallback={null}>
-        <Background3D />
-      </ErrorBoundary>
+    <div className="min-h-screen flex flex-col bg-page">
+      {isDark && (
+        <ErrorBoundary fallback={null}>
+          <Background3D raysColor="#ffffff" />
+        </ErrorBoundary>
+      )}
       <div className="app-content flex min-h-screen flex-col">
         <Navbar />
         <main className="flex-grow">
@@ -75,7 +80,9 @@ function App() {
 
   return (
     <BrowserRouter basename={basename}>
-      <AppLayout />
+      <ThemeProvider>
+        <AppLayout />
+      </ThemeProvider>
     </BrowserRouter>
   );
 }

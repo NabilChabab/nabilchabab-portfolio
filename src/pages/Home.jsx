@@ -74,7 +74,7 @@ const Home = () => {
           animation="fade-up"
           delay={0}
           duration={500}
-          className="text-4xl sm:text-6xl md:text-8xl font-bold mb-4 sm:mb-6 relative tracking-tighter"
+          className="text-4xl sm:text-6xl md:text-8xl font-bold mb-4 sm:mb-6 relative tracking-tighter text-fg"
         >
           Nabil Chabab
         </AosText>
@@ -84,7 +84,7 @@ const Home = () => {
           animation="fade-up"
           delay={80}
           duration={500}
-          className="text-2xl sm:text-4xl md:text-6xl font-bold mb-4 sm:mb-6 relative tracking-tighter"
+          className="text-2xl sm:text-4xl md:text-6xl font-bold mb-4 sm:mb-6 relative tracking-tighter text-fg"
         >
           Software Developer Web & Mobile
         </AosText>
@@ -94,7 +94,7 @@ const Home = () => {
           animation="fade-up"
           delay={160}
           duration={500}
-          className="text-lg sm:text-xl md:text-2xl text-gray-400 mb-4 sm:mb-5 max-w-2xl mx-auto px-2 sm:px-4"
+          className="text-lg sm:text-xl md:text-2xl text-muted mb-4 sm:mb-5 max-w-2xl mx-auto px-2 sm:px-4"
         >
           Software Developer building modern web & mobile applications with
           clean architecture and great user experience.
@@ -112,7 +112,7 @@ const Home = () => {
               href={cvPdf}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 sm:px-6 py-2.5 sm:py-3 bg-white text-black rounded-full text-sm sm:text-base font-medium hover:bg-gray-100 transition-colors flex items-center gap-2"
+              className="px-4 sm:px-6 py-2.5 sm:py-3 bg-cta text-cta rounded-full text-sm sm:text-base font-medium hover:bg-cta-hover transition-colors flex items-center gap-2"
             >
               <FileDown className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
               Download CV
@@ -120,7 +120,7 @@ const Home = () => {
             <button
               type="button"
               onClick={() => scrollToSection("about")}
-              className="px-4 sm:px-6 py-2.5 sm:py-3 bg-white/10 text-white rounded-full text-sm sm:text-base font-medium hover:bg-white/20 transition-colors flex items-center gap-2"
+              className="px-4 sm:px-6 py-2.5 sm:py-3 bg-ghost text-fg rounded-full text-sm sm:text-base font-medium hover:bg-ghost-hover transition-colors flex items-center gap-2"
             >
               <User className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
               About Me
@@ -133,22 +133,22 @@ const Home = () => {
             aria-label={`Email: ${CONTACT_INFO.email}`}
           >
             <div className="absolute left-0 flex items-center">
-              <div className="w-3 text-gray-500 group-hover:text-white transition-colors">
+              <div className="w-3 text-muted-dim group-hover:text-fg transition-colors">
                 <VercelLogo />
               </div>
-              <span className="text-lg font-mono text-gray-400 ml-3 group-hover:text-white transition-colors">
+              <span className="text-lg font-mono text-muted ml-3 group-hover:text-fg transition-colors">
                 ~
               </span>
             </div>
-            <span className="text-gray-400 group-hover:text-white transition-colors ml-4 sm:text-base">
+            <span className="text-muted group-hover:text-fg transition-colors ml-4 sm:text-base">
               {CONTACT_INFO.email}
             </span>
             <div className="opacity-0 group-hover:opacity-100 transition-opacity ml-1 hidden sm:block">
               {copied ? (
-                <Check className="w-4 h-4 text-green-500" aria-hidden="true" />
+                <Check className="w-4 h-4 text-success" aria-hidden="true" />
               ) : (
                 <Copy
-                  className="w-4 h-4 text-gray-400 hover:text-white transition-colors"
+                  className="w-4 h-4 text-muted hover:text-fg transition-colors"
                   aria-hidden="true"
                 />
               )}
@@ -169,12 +169,12 @@ const Home = () => {
             aria-label="Visit GitHub profile"
           >
             <div className="p-3 rounded-xl mb-2 w-full max-w-[200px] transition-transform duration-200 group-hover:-translate-y-1">
-              <Github className="w-5 h-5 sm:w-6 sm:h-6 text-gray-400 group-hover:text-white transition-colors mx-auto" />
+              <Github className="w-5 h-5 sm:w-6 sm:h-6 text-muted group-hover:text-fg transition-colors mx-auto" />
             </div>
-            <span className="text-base sm:text-lg font-semibold">
+            <span className="text-base sm:text-lg font-semibold text-fg">
               {displayRepos}
             </span>
-            <span className="text-xs sm:text-sm text-gray-400">
+            <span className="text-xs sm:text-sm text-muted">
               GitHub Projects
             </span>
           </AosText>
@@ -191,12 +191,12 @@ const Home = () => {
             aria-label="Visit LinkedIn profile"
           >
             <div className="p-3 rounded-xl mb-2 w-full max-w-[200px] transition-transform duration-200 group-hover:-translate-y-1">
-              <Linkedin className="w-5 h-5 sm:w-6 sm:h-6 text-gray-400 group-hover:text-white transition-colors mx-auto" />
+              <Linkedin className="w-5 h-5 sm:w-6 sm:h-6 text-muted group-hover:text-fg transition-colors mx-auto" />
             </div>
-            <span className="text-base sm:text-lg font-semibold">
+            <span className="text-base sm:text-lg font-semibold text-fg">
               {CONTACT_INFO.linkedInFollowers}
             </span>
-            <span className="text-xs sm:text-sm text-gray-400">
+            <span className="text-xs sm:text-sm text-muted">
               LinkedIn Followers
             </span>
           </AosText>
@@ -213,10 +213,10 @@ const Home = () => {
             aria-label="Contact via WhatsApp"
           >
             <div className="p-3 rounded-xl mb-2 w-full max-w-[200px] transition-transform duration-200 group-hover:-translate-y-1">
-              <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6 text-gray-400 group-hover:text-white transition-colors mx-auto" />
+              <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6 text-muted group-hover:text-fg transition-colors mx-auto" />
             </div>
-            <span className="text-base sm:text-lg font-semibold">24x7</span>
-            <span className="text-xs sm:text-sm text-gray-400">
+            <span className="text-base sm:text-lg font-semibold text-fg">24x7</span>
+            <span className="text-xs sm:text-sm text-muted">
               WhatsApp Me
             </span>
           </AosText>
