@@ -64,7 +64,7 @@ const Navbar = () => {
                 aria-label="Go to home"
               >
                 <img
-                  src="/favicon-32x32.png"
+                  src={`${import.meta.env.BASE_URL}favicon-32x32.png`}
                   alt=""
                   className="w-8 h-8 rounded-full object-cover"
                   aria-hidden="true"

@@ -24,8 +24,11 @@ A client-side personal portfolio built with **React + Vite** — dark UI, 3D Web
 ## 🗂️ Project Structure
 
 ```
-Personal-portfolio/
-└── client/          # React + Vite frontend
+nabilchabab-portfolio/   # repo root = Vite app
+├── src/
+├── public/
+├── package.json
+└── vite.config.js
 ```
 
 ---
@@ -36,9 +39,7 @@ Personal-portfolio/
 - Node.js 18+ (this repo includes `.nvmrc` for Node 20)
 
 ```bash
-cd Personal-portfolio
 nvm use
-cd client
 npm install
 cp .env.example .env   # set your GitHub username
 npm run dev
@@ -46,7 +47,7 @@ npm run dev
 
 App runs at [http://localhost:5173](http://localhost:5173).
 
-#### `client/.env`
+#### `.env`
 
 ```env
 VITE_GITHUB_USERNAME=NabilChabab
@@ -56,14 +57,28 @@ VITE_GITHUB_USERNAME=NabilChabab
 
 ## 🚀 Deployment
 
-Deploy the **client** as a Vite static site (e.g. Vercel).
+### GitHub Pages
+
+This repo deploys via GitHub Actions (`.github/workflows/deploy.yml`).
+
+1. Open **Settings → Pages**
+2. Set **Source** to **GitHub Actions** (not “Deploy from a branch”)
+3. Push to `main` — the workflow builds `dist` and publishes it
+
+Site URL: [https://nabilchabab.github.io/nabilchabab-portfolio/](https://nabilchabab.github.io/nabilchabab-portfolio/)
+
+> Do **not** point Pages at the repo root / source. Vite apps must be **built** first (`npm run build`). Serving `index.html` + `/src/main.jsx` will 404.
+
+### Vercel
 
 | Setting | Value |
 |---|---|
-| Root Directory | `client` |
+| Root Directory | `.` (repo root) |
 | Framework | Vite |
 | Build Command | `npm run build` |
 | Output Directory | `dist` |
+
+For a Vercel root domain, change `base` in `vite.config.js` to `'/'`.
 
 ```env
 VITE_GITHUB_USERNAME=NabilChabab

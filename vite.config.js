@@ -5,7 +5,9 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-export default defineConfig({
+// GitHub project pages live at /nabilchabab-portfolio/ — must match that base in production builds.
+export default defineConfig(({ command }) => ({
+  base: command === "build" ? "/nabilchabab-portfolio/" : "/",
   plugins: [react()],
   resolve: {
     alias: {
@@ -34,4 +36,4 @@ export default defineConfig({
     },
     chunkSizeWarningLimit: 600,
   },
-});
+}));

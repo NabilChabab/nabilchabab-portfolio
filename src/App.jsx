@@ -71,8 +71,10 @@ function AppLayout() {
 }
 
 function App() {
+  const basename = import.meta.env.BASE_URL.replace(/\/$/, "") || undefined;
+
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <AppLayout />
     </BrowserRouter>
   );
