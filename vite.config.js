@@ -5,9 +5,9 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// GitHub project pages live at /nabilchabab-portfolio/ — must match that base in production builds.
-export default defineConfig(({ command }) => ({
-  base: command === "build" ? "/nabilchabab-portfolio/" : "/",
+// Vercel / local: "/". GitHub Pages: VITE_BASE_PATH=/nabilchabab-portfolio/
+export default defineConfig({
+  base: process.env.VITE_BASE_PATH || "/",
   plugins: [react()],
   resolve: {
     alias: {
@@ -36,4 +36,4 @@ export default defineConfig(({ command }) => ({
     },
     chunkSizeWarningLimit: 600,
   },
-}));
+});

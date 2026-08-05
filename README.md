@@ -57,19 +57,9 @@ VITE_GITHUB_USERNAME=NabilChabab
 
 ## 🚀 Deployment
 
-### GitHub Pages
-
-This repo deploys via GitHub Actions (`.github/workflows/deploy.yml`).
-
-1. Open **Settings → Pages**
-2. Set **Source** to **GitHub Actions** (not “Deploy from a branch”)
-3. Push to `main` — the workflow builds `dist` and publishes it
-
-Site URL: [https://nabilchabab.github.io/nabilchabab-portfolio/](https://nabilchabab.github.io/nabilchabab-portfolio/)
-
-> Do **not** point Pages at the repo root / source. Vite apps must be **built** first (`npm run build`). Serving `index.html` + `/src/main.jsx` will 404.
-
 ### Vercel
+
+Production builds use `base: "/"`. Do **not** set `VITE_BASE_PATH` on Vercel.
 
 | Setting | Value |
 |---|---|
@@ -78,11 +68,20 @@ Site URL: [https://nabilchabab.github.io/nabilchabab-portfolio/](https://nabilch
 | Build Command | `npm run build` |
 | Output Directory | `dist` |
 
-For a Vercel root domain, change `base` in `vite.config.js` to `'/'`.
-
 ```env
 VITE_GITHUB_USERNAME=NabilChabab
 ```
+
+### GitHub Pages
+
+Pages live under `/nabilchabab-portfolio/`, so build with that base:
+
+```bash
+npm run build:gh
+npx gh-pages -d dist
+```
+
+In repo **Settings → Pages**, source branch must be **`gh-pages`** / **`/`**.
 
 ---
 
