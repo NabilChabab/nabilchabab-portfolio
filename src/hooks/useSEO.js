@@ -3,7 +3,7 @@ import { findPost } from "@/config/series";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-const BASE_URL = "https://nabilchabab.vercel.app";
+const BASE_URL = "https://nabilchabab.tech";
 
 const HOME = {
   title: "Nabil Chabab - Software Developer Web & Mobile",

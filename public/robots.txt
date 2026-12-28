@@ -1,4 +1,4 @@
-# robots.txt for https://nabilchabab.vercel.app/
+# robots.txt for https://nabilchabab.tech/
 
 User-agent: *
 Allow: /
@@ -25,4 +25,4 @@ Allow: /manifest.json
 Allow: /og-image.png
 Allow: /favicon.ico
 
-Sitemap: https://nabilchabab.vercel.app/sitemap.xml
+Sitemap: https://nabilchabab.tech/sitemap.xml

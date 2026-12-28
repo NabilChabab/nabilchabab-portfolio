@@ -1,11 +1,10 @@
-/* global process */
-import nodemailer from "nodemailer";
+import { sendMail } from "../../server/smtp.js";
 
 /**
- * Sends the Contact and Training forms to my inbox.
- * Settings (Vercel > Project > Settings > Environment Variables):
+ * Cloudflare Pages Function: sends the Contact and Training forms to my inbox.
+ * Settings (Workers & Pages > project > Settings > Variables and secrets):
  *   SMTP_USER  the Gmail address that sends
- *   SMTP_PASS  its Google "app password", never the normal password
+ *   SMTP_PASS  its Google "app password" (as a Secret), not the normal password
  *   CONTACT_TO where to receive the messages (optional, SMTP_USER by default)
  */
 const FORMS = {
@@ -33,7 +32,8 @@ const FORMS = {
   },
 };
 
-const EMAIL = /^[^\s@<>(),;:"]+@[^\s@<>(),;:"]+\.[^\s@<>(),;:"]+$/;
+// Plain characters only, so an address is always safe in a mail header
+const EMAIL = /^[\w.!#$%&'*+/=?^`{|}~-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/;
 const oneLine = (text) => text.replace(/\s+/g, " ").trim();
 
 // Slows down repeated sending from one address. Memory only, so best effort.
@@ -63,30 +63,27 @@ const readFields = (fields, body) => {
   return values;
 };
 
-const isSameSite = ({ origin, host }) => {
+const reply = (status, error, headers) =>
+  Response.json(error ? { ok: false, error } : { ok: true }, {
+    status,
+    headers,
+  });
+
+const isSameSite = (request) => {
   try {
-    return new URL(origin).host === host;
+    return (
+      new URL(request.headers.get("Origin")).host === new URL(request.url).host
+    );
   } catch {
     return false;
   }
 };
 
-export default async function handler(req, res) {
-  const reply = (status, error) =>
-    res.status(status).json(error ? { ok: false, error } : { ok: true });
+export const onRequest = async ({ request, env }) => {
+  if (request.method !== "POST") return reply(405, "method", { Allow: "POST" });
+  if (!isSameSite(request)) return reply(403, "origin");
 
-  if (req.method !== "POST") {
-    res.setHeader("Allow", "POST");
-    return reply(405, "method");
-  }
-  if (!isSameSite(req.headers)) return reply(403, "origin");
-
-  let body;
-  try {
-    body = req.body;
-  } catch {
-    return reply(400, "json");
-  }
+  const body = await request.json().catch(() => null);
   if (!body || typeof body !== "object") return reply(400, "json");
 
   // Hidden field that people never see: only robots fill it in
@@ -95,47 +92,43 @@ export default async function handler(req, res) {
   const form = Object.hasOwn(FORMS, body.form) ? FORMS[body.form] : null;
   const values = form && readFields(form.fields, body);
   if (!values) return reply(400, "fields");
+  if (tooMany(request.headers.get("CF-Connecting-IP"))) {
+    return reply(429, "limit");
+  }
 
-  const ip = String(req.headers["x-forwarded-for"] ?? "").split(",")[0];
-  if (tooMany(ip)) return reply(429, "limit");
-
-  const { SMTP_USER, SMTP_PASS, CONTACT_TO, SMTP_HOST, SMTP_PORT } =
-    process.env;
-  if (!SMTP_USER || !SMTP_PASS) {
+  // Google shows app passwords with spaces, which are not part of them
+  const user = env.SMTP_USER?.trim();
+  const pass = env.SMTP_PASS?.replace(/\s/g, "");
+  if (!user || !pass) {
     console.error("SMTP_USER or SMTP_PASS is missing");
     return reply(503, "config");
   }
 
-  const port = Number(SMTP_PORT) || 465;
-  const transport = nodemailer.createTransport({
-    host: SMTP_HOST || "smtp.gmail.com",
-    port,
-    secure: port === 465,
-    auth: { user: SMTP_USER, pass: SMTP_PASS },
-    connectionTimeout: 8000,
-    greetingTimeout: 8000,
-    socketTimeout: 8000,
-  });
-
   const answerTo = values[form.replyTo];
   try {
-    await transport.sendMail({
-      from: { name: "Portfolio", address: SMTP_USER },
-      to: CONTACT_TO || SMTP_USER,
-      replyTo: EMAIL.test(answerTo) ? answerTo : undefined,
-      subject: form.subject(values),
-      text: Object.entries(form.fields)
-        .filter(([key]) => values[key])
-        .map(([key, { label }]) =>
-          key === "message"
-            ? `\n${label}:\n${values[key]}`
-            : `${label}: ${values[key]}`,
-        )
-        .join("\n"),
+    await sendMail({
+      host: env.SMTP_HOST || "smtp.gmail.com",
+      port: Number(env.SMTP_PORT) || 465,
+      user,
+      pass,
+      mail: {
+        from: user,
+        to: env.CONTACT_TO?.trim() || user,
+        replyTo: EMAIL.test(answerTo) ? answerTo : undefined,
+        subject: form.subject(values),
+        text: Object.entries(form.fields)
+          .filter(([key]) => values[key])
+          .map(([key, { label }]) =>
+            key === "message"
+              ? `\n${label}:\n${values[key]}`
+              : `${label}: ${values[key]}`,
+          )
+          .join("\n"),
+      },
     });
   } catch (error) {
-    console.error("Email not sent:", error.code, error.responseCode);
+    console.error("Email not sent:", error.message);
     return reply(502, "send");
   }
   return reply(200);
-}
+};

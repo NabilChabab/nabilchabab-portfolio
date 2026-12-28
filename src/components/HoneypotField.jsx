@@ -1,4 +1,4 @@
-/** Invisible field for robots. api/contact.js ignores forms that fill it in. */
+/** Invisible field for robots. functions/api/contact.js ignores forms that fill it in. */
 const HoneypotField = (props) => (
   <input
     type="text"

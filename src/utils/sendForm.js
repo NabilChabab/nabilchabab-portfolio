@@ -1,4 +1,4 @@
-/** Sends a form to /api/contact. Resolves to true only if the email left. */
+/** Sends a form to /api/contact (functions/api/contact.js). Resolves to true only if the email left. */
 export const sendForm = async (form, data) => {
   try {
     const response = await fetch("/api/contact", {
