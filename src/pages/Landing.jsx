@@ -1,42 +1,35 @@
 import About from "@/pages/About";
-import Certificates from "@/pages/Certificates";
 import Contact from "@/pages/Contact";
-import Education from "@/pages/Education";
 import Experience from "@/pages/Experience";
 import Home from "@/pages/Home";
 import Projects from "@/pages/Projects";
 import Skills from "@/pages/Skills";
-import { useEffect } from "react";
+import TrainingTeaser from "@/pages/TrainingTeaser";
+import { useLayoutEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { scrollToSection } from "@/utils/scroll";
 
 const sections = [
   { id: "home", Component: Home },
-  { id: "about", Component: About },
   { id: "projects", Component: Projects },
   { id: "experience", Component: Experience },
-  { id: "education", Component: Education },
   { id: "skills", Component: Skills },
-  { id: "languages", Component: Certificates },
+  { id: "about", Component: About },
+  { id: "teaching", Component: TrainingTeaser },
   { id: "contact", Component: Contact },
 ];
 
 const Landing = () => {
-  useEffect(() => {
-    const hash = window.location.hash.replace("#", "");
-    if (hash) {
-      requestAnimationFrame(() => scrollToSection(hash));
-    }
-  }, []);
+  const { hash } = useLocation();
+
+  useLayoutEffect(() => {
+    if (hash) scrollToSection(hash.slice(1), "instant");
+  }, [hash]);
 
   return (
     <div className="relative">
       {sections.map(({ id, Component }) => (
-        <section
-          key={id}
-          id={id}
-          className="scroll-mt-20 relative"
-          aria-label={id}
-        >
+        <section key={id} id={id} className="relative" aria-label={id}>
           <Component />
         </section>
       ))}

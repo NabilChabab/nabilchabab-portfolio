@@ -1,11 +1,11 @@
-import { AosText, StaggerItem } from "@/components/ScrollAnimation";
-import { ArrowRight, Briefcase, MapPin } from "lucide-react";
+import { ScrollAnimation } from "@/components/ScrollAnimation";
+import { ArrowRight, MapPin } from "lucide-react";
 
 const experiences = [
   {
     id: 1,
     title: "Full-Stack Web Developer",
-    company: "Inventiv-IT",
+    company: "Inventiv IT",
     location: "Hybrid",
     period: "May 2024 – Present",
     type: "Full-time",
@@ -21,7 +21,7 @@ const experiences = [
     title: "Web & Mobile Development Trainer",
     company: "Freelance",
     location: "Online",
-    period: "Nov 2023 – Jan 2025",
+    period: "Nov 2023 – Dec 2026",
     type: "Freelance",
     description: [
       "Created and delivered online courses in web development (HTML, CSS, JavaScript, PHP, Laravel, Vue.js)",
@@ -48,23 +48,14 @@ const experiences = [
 
 const Experience = () => {
   return (
-    <div className="min-h-[80vh] pt-24 px-4 max-w-5xl mx-auto pb-24">
-      <AosText
-        as="h2"
-        className="text-3xl sm:text-4xl font-bold mb-3 gradient-text flex items-center gap-3"
-      >
-        <Briefcase className="w-7 h-7 sm:w-8 sm:h-8" />
-        Professional Experience
-      </AosText>
+    <div className="section">
+      <ScrollAnimation as="h2" className="section-title">
+        Kitchens I&apos;ve worked in
+      </ScrollAnimation>
 
-      <AosText
-        as="p"
-        delay={80}
-        className="text-muted mb-12 max-w-2xl text-base sm:text-lg"
-      >
-        Career path from internship to full-time — a clear timeline of roles
-        and impact
-      </AosText>
+      <ScrollAnimation as="p" delay={100} className="section-lead">
+        My professional experience, from internship to full-time.
+      </ScrollAnimation>
 
       <div className="relative">
         <div
@@ -74,14 +65,12 @@ const Experience = () => {
 
         <div className="space-y-0">
           {experiences.map((exp, index) => (
-            <StaggerItem key={exp.id} variant="up" index={index}>
+            <ScrollAnimation key={exp.id} from="right">
               <article className="relative grid grid-cols-[24px_1fr] sm:grid-cols-[32px_1fr] gap-4 sm:gap-8 pb-10 last:pb-0">
                 <div className="relative z-10 flex justify-center pt-1.5">
                   <span
                     className={`relative flex h-3 w-3 sm:h-4 sm:w-4 items-center justify-center rounded-full border-2 ${
-                      index === 0
-                        ? "timeline-node-active"
-                        : "timeline-node"
+                      index === 0 ? "timeline-node-active" : "timeline-node"
                     }`}
                   >
                     {index === 0 && (
@@ -93,59 +82,39 @@ const Experience = () => {
                 <div className="min-w-0 pb-2">
                   <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
                     <div>
-                      <AosText
-                        as="p"
-                        delay={40}
-                        className="mb-1 text-xs font-medium uppercase tracking-[0.14em] text-muted-dim"
-                      >
-                        {exp.period}
-                      </AosText>
-                      <AosText
-                        as="h3"
-                        delay={80}
-                        className="text-xl sm:text-2xl font-bold text-fg leading-tight"
-                      >
+                      <p className="mb-1 text-sm text-muted">{exp.period}</p>
+                      <h3 className="text-xl sm:text-2xl font-bold text-fg leading-tight">
                         {exp.title}
-                      </AosText>
-                      <AosText
-                        as="p"
-                        delay={120}
-                        className="mt-1 text-muted text-sm sm:text-base"
-                      >
+                      </h3>
+                      <p className="mt-1 text-muted text-sm sm:text-base">
                         {exp.company}
                         <span className="mx-2 text-muted-dim">·</span>
                         {exp.type}
-                      </AosText>
+                      </p>
                     </div>
 
-                    <AosText
-                      as="div"
-                      delay={140}
-                      className="inline-flex w-fit items-center gap-1.5 rounded-full border border-hairline bg-surface-2 px-3 py-1 text-xs text-muted sm:mt-1"
-                    >
+                    <div className="inline-flex w-fit items-center gap-1.5 rounded-full border border-hairline bg-surface-2 px-3 py-1 text-xs text-muted sm:mt-1">
                       <MapPin className="h-3.5 w-3.5" />
                       {exp.location}
-                    </AosText>
+                    </div>
                   </div>
 
-                  <div className="rounded-xl border border-hairline bg-surface p-4 sm:p-5 backdrop-blur-sm">
+                  <div className="rounded-xl border border-hairline bg-surface p-4 sm:p-5">
                     <ul className="space-y-3">
-                      {exp.description.map((item, i) => (
-                        <AosText
-                          as="li"
+                      {exp.description.map((item) => (
+                        <li
                           key={item}
-                          delay={160 + i * 50}
                           className="flex items-start gap-3 text-muted-soft text-sm sm:text-[15px] leading-relaxed"
                         >
                           <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-dim" />
                           <span>{item}</span>
-                        </AosText>
+                        </li>
                       ))}
                     </ul>
                   </div>
                 </div>
               </article>
-            </StaggerItem>
+            </ScrollAnimation>
           ))}
         </div>
       </div>

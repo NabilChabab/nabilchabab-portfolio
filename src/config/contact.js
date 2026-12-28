@@ -8,11 +8,4 @@ export const CONTACT_INFO = {
   github: "https://github.com/NabilChabab",
   linkedin: "https://www.linkedin.com/in/nabil-chabab/",
   twitter: "",
-  linkedInFollowers: "500+",
-};
-
-export const OFFICE_HOURS = {
-  weekday: "Monday - Friday: 9:00 AM - 6:00 PM (GMT+1)",
-  saturday: "Saturday: 10:00 AM - 2:00 PM (GMT+1)",
-  sunday: "Sunday: Closed",
 };

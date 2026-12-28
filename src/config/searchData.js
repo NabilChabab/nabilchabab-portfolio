@@ -1,4 +1,7 @@
-export const searchData = [
+import { projects } from "./projects";
+import { posts } from "./series";
+
+const sections = [
   {
     title: "Home",
     description: "Go to the welcome section",
@@ -44,18 +47,7 @@ export const searchData = [
     title: "Projects",
     description: "View my portfolio of projects",
     path: "#projects",
-    keywords: [
-      "projects",
-      "portfolio",
-      "github",
-      "diarna",
-      "s7i7a",
-      "wondersomc",
-      "x-leagues",
-      "tanaqol",
-      "laravel",
-      "flutter",
-    ],
+    keywords: ["projects", "portfolio", "github", "laravel", "flutter"],
   },
   {
     title: "Experience",
@@ -110,15 +102,40 @@ export const searchData = [
   },
   {
     title: "Languages",
-    description: "View my languages and soft skills",
+    description: "View the languages I speak",
     path: "#languages",
+    keywords: ["languages", "arabic", "french", "english"],
+  },
+  {
+    title: "Chef Series",
+    description: "Short lessons about building apps",
+    path: "/chef-series",
     keywords: [
-      "languages",
-      "arabic",
-      "french",
-      "english",
-      "soft skills",
-      "communication",
+      "posts",
+      "blog",
+      "articles",
+      "linkedin",
+      "chef's code",
+      "claude",
+    ],
+  },
+  {
+    title: "Training",
+    description: "1-to-1 online classes for students",
+    path: "/training",
+    keywords: [
+      "cours",
+      "formation",
+      "formateur",
+      "ofppt",
+      "ista",
+      "ensa",
+      "emsi",
+      "cmc",
+      "est",
+      "efm",
+      "stage",
+      "classes",
     ],
   },
   {
@@ -128,13 +145,26 @@ export const searchData = [
     keywords: [
       "contact",
       "email",
-      "hire",
       "freelance",
       "collaboration",
-      "job",
-      "opportunity",
       "number",
       "phone",
     ],
   },
+];
+
+export const searchData = [
+  ...sections,
+  ...projects.map((project) => ({
+    title: project.name,
+    description: project.tagline,
+    path: `/projects/${project.slug}`,
+    keywords: [project.type, ...project.stack],
+  })),
+  ...posts.map((post) => ({
+    title: post.title,
+    description: post.teaser,
+    path: `/chef-series/${post.slug}`,
+    keywords: ["chef's code", "post", post.topic],
+  })),
 ];

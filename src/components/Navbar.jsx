@@ -1,18 +1,18 @@
+import profileImg from "@/assets/me-small.jpg";
 import SearchDialog from "./SearchDialog";
 import ThemeToggle from "./ThemeToggle";
 import { useActiveSection } from "@/hooks/useActiveSection";
-import { scrollToSection } from "@/utils/scroll";
+import { useGoTo } from "@/hooks/useGoTo";
 import { Menu, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 const navLinks = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
-  { id: "education", label: "Education" },
   { id: "skills", label: "Skills" },
-  { id: "languages", label: "Languages" },
+  { id: "about", label: "About" },
+  { id: "/chef-series", label: "Chef Series" },
+  { id: "/training", label: "Training" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -41,8 +41,9 @@ const Navbar = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [isMenuOpen]);
 
+  const goToSection = useGoTo();
   const goTo = (id) => {
-    scrollToSection(id);
+    goToSection(id);
     setIsMenuOpen(false);
   };
 
@@ -50,7 +51,7 @@ const Navbar = () => {
     <nav ref={menuRef} className="fixed top-0 w-full z-50">
       <div className="relative">
         <div
-          className={`absolute inset-0 backdrop-blur-xl transition-colors duration-300 ${
+          className={`absolute inset-0 backdrop-blur-md transition-colors duration-300 ${
             scrolled ? "bg-chrome-strong" : "bg-chrome"
           }`}
         />
@@ -65,29 +66,29 @@ const Navbar = () => {
                 aria-label="Go to home"
               >
                 <img
-                  src={`${import.meta.env.BASE_URL}favicon-32x32.png`}
+                  src={profileImg}
                   alt=""
-                  className="w-8 h-8 rounded-full object-cover"
+                  width={44}
+                  height={44}
+                  className="h-11 w-11 rounded-full border border-hairline-strongest p-[3px]"
                   aria-hidden="true"
                 />
                 <span className="text-xl font-bold text-fg">Nabil</span>
               </button>
             </div>
 
-            <div className="hidden lg:flex flex-1 justify-center">
+            <div className="hidden xl:flex flex-1 justify-center">
               <SearchDialog />
             </div>
 
-            <div className="hidden md:flex flex-shrink-0 items-center space-x-1 ml-auto lg:ml-0">
+            <div className="hidden lg:flex flex-shrink-0 items-center space-x-1 ml-auto xl:ml-0">
               {navLinks.map((link) => (
                 <button
                   key={link.id}
                   type="button"
                   onClick={() => goTo(link.id)}
                   className={`nav-link flex items-center gap-1.5 ${
-                    activeId === link.id
-                      ? "nav-link-active"
-                      : ""
+                    activeId === link.id ? "nav-link-active" : ""
                   }`}
                   aria-current={activeId === link.id ? "true" : undefined}
                 >
@@ -97,12 +98,12 @@ const Navbar = () => {
 
               <ThemeToggle className="ml-1" />
 
-              <div className="lg:hidden ml-1">
+              <div className="xl:hidden ml-1">
                 <SearchDialog iconOnly />
               </div>
             </div>
 
-            <div className="flex md:hidden items-center ml-auto gap-0.5">
+            <div className="flex lg:hidden items-center ml-auto gap-0.5">
               <ThemeToggle />
               <SearchDialog iconOnly />
               <button
@@ -122,7 +123,7 @@ const Navbar = () => {
         </div>
 
         {isMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 right-0 bg-chrome-strong backdrop-blur-xl">
+          <div className="lg:hidden absolute top-full left-0 right-0 border-b border-hairline bg-page">
             <div className="px-4 pt-2 pb-3 space-y-1">
               {navLinks.map((link) => (
                 <button
@@ -130,9 +131,7 @@ const Navbar = () => {
                   type="button"
                   onClick={() => goTo(link.id)}
                   className={`w-full text-left flex items-center gap-2 px-3 py-2 text-muted hover:text-fg transition-colors ${
-                    activeId === link.id
-                      ? "bg-ghost backdrop-blur-sm text-fg"
-                      : ""
+                    activeId === link.id ? "bg-ghost text-fg" : ""
                   }`}
                   aria-current={activeId === link.id ? "true" : undefined}
                 >

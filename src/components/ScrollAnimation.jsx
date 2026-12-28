@@ -1,107 +1,97 @@
 import { useLayoutEffect, useRef } from "react";
 
-const VARIANT_MAP = {
-  up: "fade-up",
-  scale: "zoom-in",
-  left: "fade-right",
-  right: "fade-left",
-  fade: "fade-in",
-  down: "fade-down",
+const FAILSAFE_MS = 1500;
+
+// observed element -> functions that show what waits for it
+const waiting = new Map();
+let observer;
+
+const watch = (target, show) => {
+  observer ??= new IntersectionObserver(
+    (entries) =>
+      entries.forEach(({ isIntersecting, target: el }) => {
+        const callbacks = waiting.get(el);
+        callbacks?.forEach((callback) => callback(isIntersecting));
+      }),
+    { rootMargin: "0px 0px -8% 0px" },
+  );
+  if (!waiting.has(target)) waiting.set(target, new Set());
+  waiting.get(target).add(show);
+  observer.observe(target);
+
+  return () => {
+    const callbacks = waiting.get(target);
+    callbacks?.delete(show);
+    if (callbacks?.size === 0) {
+      waiting.delete(target);
+      observer.unobserve(target);
+    }
+  };
 };
 
-const AOS_CLASSES = ["aos-init", "aos-animate"];
-
-/** Keep AOS-managed classes when React rewrites className on re-render. */
-const mergeAosClasses = (el, className) => {
-  if (!el) return;
-  const kept = AOS_CLASSES.filter((c) => el.classList.contains(c));
-  el.className = [className, ...kept].filter(Boolean).join(" ");
-};
-
-export const AosText = ({
+/**
+ * Shows its content with an animation when it enters the screen, once.
+ * from: "up", "left", "right" or "zoom". delay: in ms, to show cards in turn.
+ * withParent: start when the parent enters, for rows that swipe sideways.
+ *
+ * The content is visible by default. Only this effect hides it, and it shows
+ * it again if the browser never answers, so nothing can stay invisible.
+ */
+export const ScrollAnimation = ({
   as: Tag = "div",
-  children,
-  className,
-  animation = "fade-up",
+  from = "up",
   delay = 0,
-  duration = 450,
+  withParent = false,
+  children,
   ...props
 }) => {
   const ref = useRef(null);
 
   useLayoutEffect(() => {
-    mergeAosClasses(ref.current, className);
-  });
+    const el = ref.current;
+    if (
+      !("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return undefined;
+    }
+
+    let answered = false;
+    let doneTimer;
+    let unwatch = () => {};
+    el.dataset.reveal = from;
+
+    const show = () => {
+      unwatch();
+      el.style.transitionDelay = `${delay}ms`;
+      el.dataset.revealed = "";
+      doneTimer = setTimeout(reset, delay + 900);
+    };
+    const reset = () => {
+      delete el.dataset.reveal;
+      delete el.dataset.revealed;
+      el.style.transitionDelay = "";
+    };
+
+    unwatch = watch(withParent ? el.parentElement : el, (visible) => {
+      answered = true;
+      if (visible) show();
+    });
+    const failsafe = setTimeout(() => {
+      if (!answered) show();
+    }, FAILSAFE_MS);
+
+    return () => {
+      unwatch();
+      clearTimeout(failsafe);
+      clearTimeout(doneTimer);
+      reset();
+    };
+  }, [from, delay, withParent]);
 
   return (
-    <Tag
-      ref={ref}
-      className={className}
-      data-aos={animation}
-      data-aos-delay={delay}
-      data-aos-duration={duration}
-      {...props}
-    >
+    <Tag ref={ref} {...props}>
       {children}
     </Tag>
-  );
-};
-
-export const ScrollAnimation = ({
-  children,
-  className,
-  variant = "up",
-  delay = 0,
-  duration = 450,
-}) => {
-  const aos = VARIANT_MAP[variant] ?? "fade-up";
-  const delayMs = typeof delay === "number" && delay < 10 ? delay * 1000 : delay;
-  const ref = useRef(null);
-
-  useLayoutEffect(() => {
-    mergeAosClasses(ref.current, className);
-  });
-
-  return (
-    <div
-      ref={ref}
-      className={className}
-      data-aos={aos}
-      data-aos-delay={Math.round(delayMs)}
-      data-aos-duration={duration}
-    >
-      {children}
-    </div>
-  );
-};
-
-export const Stagger = ({ children, className }) => (
-  <div className={className}>{children}</div>
-);
-
-export const StaggerItem = ({
-  children,
-  className,
-  variant = "up",
-  index = 0,
-  duration = 450,
-}) => {
-  const aos = VARIANT_MAP[variant] ?? "fade-up";
-  const ref = useRef(null);
-
-  useLayoutEffect(() => {
-    mergeAosClasses(ref.current, className);
-  });
-
-  return (
-    <div
-      ref={ref}
-      className={className}
-      data-aos={aos}
-      data-aos-delay={index * 60}
-      data-aos-duration={duration}
-    >
-      {children}
-    </div>
   );
 };

@@ -1,213 +1,61 @@
-import { AosText, StaggerItem } from "@/components/ScrollAnimation";
-import {
-  Code2,
-  Layout,
-  Server,
-  Database,
-  Cloud,
-  Terminal,
-  Wrench,
-  Users,
-  Brain,
-  MessageSquare,
-  GitBranch,
-  Smartphone,
-  Workflow,
-  Figma,
-  RefreshCw,
-} from "lucide-react";
-import {
-  JavaScriptLogo,
-  ReactLogo,
-  NodeLogo,
-  VSCodeLogo,
-  GitLogo,
-  TailwindLogo,
-  PythonLogo,
-  AWSLogo,
-  PostmanLogo,
-  BashLogo,
-  WindowsLogo,
-  UbuntuLogo,
-  LinuxLogo,
-  VercelLogo,
-} from "@/components/TechLogos";
-
+import { ScrollAnimation } from "@/components/ScrollAnimation";
 const skills = [
-  {
-    category: "Languages",
-    icon: <Code2 className="w-5 h-5" />,
-    items: [
-      { name: "PHP", icon: <Server className="w-3.5 h-3.5" /> },
-      { name: "JavaScript", icon: <JavaScriptLogo /> },
-      { name: "Java", icon: <Code2 className="w-3.5 h-3.5" /> },
-      { name: "Dart", icon: <Smartphone className="w-3.5 h-3.5" /> },
-      { name: "Python", icon: <PythonLogo /> },
-      { name: "C", icon: <Terminal className="w-3.5 h-3.5" /> },
+  ["Back end", ["PHP", "Laravel", "Java", "Spring Boot", "REST APIs"]],
+  [
+    "Front end",
+    ["JavaScript", "TypeScript", "React", "Vue.js", "Angular", "Tailwind CSS"],
+  ],
+  [
+    "Mobile",
+    ["React Native", "Expo", "Flutter", "Dart", "Kotlin", "Jetpack Compose"],
+  ],
+  ["Databases", ["MySQL", "PostgreSQL", "Firebase"]],
+  [
+    "Cloud and CI/CD",
+    [
+      "AWS",
+      "Laravel Vapor",
+      "Laravel Cloud",
+      "Vercel",
+      "Docker",
+      "GitHub Actions",
+      "Jenkins",
     ],
-  },
-  {
-    category: "Front-End",
-    icon: <Layout className="w-5 h-5" />,
-    items: [
-      { name: "React", icon: <ReactLogo /> },
-      { name: "Vue.js", icon: <ReactLogo /> },
-      { name: "Angular", icon: <Code2 className="w-3.5 h-3.5" /> },
-      { name: "Tailwind", icon: <TailwindLogo /> },
-      { name: "Figma", icon: <Figma className="w-3.5 h-3.5" /> },
-    ],
-  },
-  {
-    category: "Back-End",
-    icon: <Server className="w-5 h-5" />,
-    items: [
-      { name: "Laravel", icon: <Server className="w-3.5 h-3.5" /> },
-      { name: "Spring Boot", icon: <NodeLogo /> },
-      { name: "REST APIs", icon: <Cloud className="w-3.5 h-3.5" /> },
-    ],
-  },
-  {
-    category: "Mobile",
-    icon: <Smartphone className="w-5 h-5" />,
-    items: [
-      { name: "React Native", icon: <ReactLogo /> },
-      { name: "Flutter", icon: <Smartphone className="w-3.5 h-3.5" /> },
-      { name: "Kotlin", icon: <Code2 className="w-3.5 h-3.5" /> },
-      { name: "Jetpack Compose", icon: <Layout className="w-3.5 h-3.5" /> },
-    ],
-  },
-  {
-    category: "Databases",
-    icon: <Database className="w-5 h-5" />,
-    items: [
-      { name: "MySQL", icon: <Database className="w-3.5 h-3.5" /> },
-      { name: "PostgreSQL", icon: <Database className="w-3.5 h-3.5" /> },
-      { name: "Firebase", icon: <Cloud className="w-3.5 h-3.5" /> },
-    ],
-  },
-  {
-    category: "Cloud & Deploy",
-    icon: <Cloud className="w-5 h-5" />,
-    items: [
-      { name: "AWS Amplify", icon: <AWSLogo /> },
-      { name: "Laravel Vapor", icon: <Cloud className="w-3.5 h-3.5" /> },
-      { name: "Laravel Cloud", icon: <Cloud className="w-3.5 h-3.5" /> },
-      { name: "Vercel", icon: <VercelLogo /> },
-      { name: "AWS / EC2", icon: <AWSLogo /> },
-    ],
-  },
-  {
-    category: "DevOps & Tools",
-    icon: <GitBranch className="w-5 h-5" />,
-    items: [
-      { name: "Docker", icon: <Cloud className="w-3.5 h-3.5" /> },
-      { name: "GitHub Actions", icon: <GitLogo /> },
-      { name: "Jenkins", icon: <Wrench className="w-3.5 h-3.5" /> },
-      { name: "Git", icon: <GitLogo /> },
-      { name: "Postman", icon: <PostmanLogo /> },
-      { name: "VS Code", icon: <VSCodeLogo /> },
-      { name: "Jira", icon: <Wrench className="w-3.5 h-3.5" /> },
-    ],
-  },
-  {
-    category: "Automation",
-    icon: <Workflow className="w-5 h-5" />,
-    items: [
-      { name: "n8n", icon: <Workflow className="w-3.5 h-3.5" /> },
-      { name: "Open Claw", icon: <RefreshCw className="w-3.5 h-3.5" /> },
-    ],
-  },
-  {
-    category: "Methods",
-    icon: <Brain className="w-5 h-5" />,
-    items: [
-      { name: "Agile", icon: <Users className="w-3.5 h-3.5" /> },
-      { name: "Scrum", icon: <RefreshCw className="w-3.5 h-3.5" /> },
-      { name: "Teamwork", icon: <Users className="w-3.5 h-3.5" /> },
-      { name: "Problem Solving", icon: <Brain className="w-3.5 h-3.5" /> },
-      { name: "Communication", icon: <MessageSquare className="w-3.5 h-3.5" /> },
-    ],
-  },
-  {
-    category: "Systems",
-    icon: <Terminal className="w-5 h-5" />,
-    items: [
-      { name: "Linux", icon: <LinuxLogo /> },
-      { name: "Ubuntu", icon: <UbuntuLogo /> },
-      { name: "Windows", icon: <WindowsLogo /> },
-      { name: "Bash", icon: <BashLogo /> },
-    ],
-  },
+  ],
+  [
+    "Tools",
+    ["Git", "Linux", "Postman", "Figma", "Jira", "n8n", "Agile / Scrum"],
+  ],
 ];
 
-const Skills = () => {
-  return (
-    <div className="min-h-[80vh] pt-24 px-4 max-w-5xl mx-auto pb-24">
-      <AosText as="h2" className="text-4xl font-bold mb-3 gradient-text">
-        Technical Skills
-      </AosText>
-
-      <AosText
-        as="p"
-        delay={80}
-        className="text-muted mb-10 max-w-2xl text-base sm:text-lg"
-      >
-        Languages, frameworks, and tools I use to build web and mobile
-        products
-      </AosText>
-
-      <div className="rounded-2xl border border-hairline bg-surface backdrop-blur-sm overflow-hidden">
-        {skills.map((skillGroup, index) => (
-          <StaggerItem key={skillGroup.category} index={index} variant="fade">
-            <div
-              className={`grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-4 sm:gap-8 px-5 sm:px-8 py-5 sm:py-6 ${
-                index !== skills.length - 1 ? "border-b border-hairline" : ""
-              }`}
-            >
-              <div className="flex items-center gap-3 sm:items-start sm:pt-1">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ghost text-fg">
-                  {skillGroup.icon}
-                </span>
-                <div>
-                  <AosText
-                    as="h3"
-                    delay={40}
-                    className="text-sm font-semibold tracking-wide text-fg uppercase sm:normal-case sm:text-base sm:tracking-normal"
-                  >
-                    {skillGroup.category}
-                  </AosText>
-                  <AosText
-                    as="p"
-                    delay={80}
-                    className="hidden sm:block text-xs text-muted-dim mt-0.5"
-                  >
-                    {skillGroup.items.length} skills
-                  </AosText>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-2.5 content-start">
-                {skillGroup.items.map((skill, i) => (
-                  <AosText
-                    as="span"
-                    key={skill.name}
-                    delay={60 + i * 40}
-                    animation="zoom-in"
-                    className="inline-flex h-10 items-center gap-2 rounded-lg border border-hairline bg-surface-2 px-3.5 text-sm text-muted-soft transition-colors hover:border-hairline-stronger hover:bg-surface-4 hover:text-fg"
-                  >
-                    <span className="flex h-4 w-4 shrink-0 items-center justify-center text-muted [&>svg]:h-3.5 [&>svg]:w-3.5">
-                      {skill.icon}
-                    </span>
-                    {skill.name}
-                  </AosText>
-                ))}
-              </div>
-            </div>
-          </StaggerItem>
-        ))}
-      </div>
-    </div>
-  );
-};
+const Skills = () => (
+  <div className="section">
+    <ScrollAnimation as="h2" className="section-title">
+      Ingredients
+    </ScrollAnimation>
+    <ScrollAnimation as="p" delay={100} className="section-lead">
+      The languages, frameworks and tools I work with.
+    </ScrollAnimation>
+    <dl className="border-t border-hairline">
+      {skills.map(([category, items]) => (
+        <ScrollAnimation
+          key={category}
+          className="grid gap-3 border-b border-hairline py-5 sm:grid-cols-[220px_1fr]"
+        >
+          <dt className="font-display text-2xl text-fg">{category}</dt>
+          <dd>
+            <ul className="flex flex-wrap gap-2">
+              {items.map((item) => (
+                <li key={item} className="chip">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </ScrollAnimation>
+      ))}
+    </dl>
+  </div>
+);
 
 export default Skills;

@@ -1,4 +1,4 @@
-export const scrollToSection = (id) => {
+export const scrollToSection = (id, behavior) => {
   const el = document.getElementById(id);
   if (!el) return;
 
@@ -7,11 +7,11 @@ export const scrollToSection = (id) => {
   ).matches;
 
   el.scrollIntoView({
-    behavior: prefersReduced ? "auto" : "smooth",
+    behavior: behavior ?? (prefersReduced ? "auto" : "smooth"),
     block: "start",
   });
 
   if (window.history.replaceState) {
-    window.history.replaceState(null, "", `#${id}`);
+    window.history.replaceState(window.history.state, "", `#${id}`);
   }
 };

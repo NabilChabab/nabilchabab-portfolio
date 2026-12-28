@@ -1,5 +1,6 @@
-import { CONTACT_INFO, OFFICE_HOURS } from "@/config/contact";
-import { AosText, ScrollAnimation } from "@/components/ScrollAnimation";
+import { CONTACT_INFO } from "@/config/contact";
+import { ScrollAnimation } from "@/components/ScrollAnimation";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { validateContactForm } from "@/utils/helpers";
 import {
   Clock,
@@ -7,8 +8,6 @@ import {
   Linkedin,
   Mail,
   MapPin,
-  MessageCircle,
-  MessageSquare,
   Phone,
   Send,
 } from "lucide-react";
@@ -85,32 +84,28 @@ const Contact = () => {
       link: CONTACT_INFO.linkedin,
     },
     {
-      icon: <MessageCircle className="w-5 h-5" />,
+      icon: <WhatsAppIcon className="w-5 h-5" />,
       label: "WhatsApp",
       link: `https://wa.me/${CONTACT_INFO.whatsapp}`,
     },
   ];
 
   return (
-    <div className="min-h-[80vh] pt-24 px-4 max-w-6xl mx-auto pb-24">
-      <AosText as="div" className="flex items-center gap-3 mb-8 sm:mb-12">
-        <MessageSquare className="w-7 h-7 sm:w-8 sm:h-8" />
-        <h2 className="text-3xl sm:text-4xl font-bold gradient-text">
-          Get in Touch
-        </h2>
-      </AosText>
+    <div className="section">
+      <ScrollAnimation as="h2" className="section-title">
+        Place an order
+      </ScrollAnimation>
+      <ScrollAnimation as="p" delay={100} className="section-lead">
+        A project, a question or just a hello. Write to me.
+      </ScrollAnimation>
 
       <div className="grid lg:grid-cols-[1fr,1.5fr] gap-8 sm:gap-12">
         <div className="space-y-6 sm:space-y-8">
-          <ScrollAnimation delay={60}>
-            <div className="bg-panel p-5 sm:p-6 rounded-xl backdrop-blur-sm">
-              <AosText
-                as="h3"
-                delay={40}
-                className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6"
-              >
+          <ScrollAnimation from="left">
+            <div className="bg-panel p-5 sm:p-6 rounded-xl">
+              <h3 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6">
                 Contact Information
-              </AosText>
+              </h3>
               <div className="space-y-3 sm:space-y-4">
                 {contactInfo.map((info) => (
                   <div key={info.label} className="group">
@@ -150,15 +145,11 @@ const Contact = () => {
             </div>
           </ScrollAnimation>
 
-          <ScrollAnimation delay={100}>
-            <div className="bg-panel p-5 sm:p-6 rounded-xl backdrop-blur-sm">
-              <AosText
-                as="h3"
-                delay={40}
-                className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6"
-              >
+          <ScrollAnimation from="left">
+            <div className="bg-panel p-5 sm:p-6 rounded-xl">
+              <h3 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6">
                 Connect with Me
-              </AosText>
+              </h3>
               <div className="flex flex-wrap gap-3 sm:gap-4">
                 {socialLinks.map((social) => (
                   <a
@@ -179,40 +170,13 @@ const Contact = () => {
               </div>
             </div>
           </ScrollAnimation>
-
-          <ScrollAnimation delay={140}>
-            <div className="bg-panel p-5 sm:p-6 rounded-xl backdrop-blur-sm">
-              <AosText
-                as="h3"
-                delay={40}
-                className="text-lg sm:text-xl font-semibold mb-4"
-              >
-                Office Hours
-              </AosText>
-              <div className="space-y-2 text-muted text-sm sm:text-base">
-                <AosText as="p" delay={80}>
-                  {OFFICE_HOURS.weekday}
-                </AosText>
-                <AosText as="p" delay={120}>
-                  {OFFICE_HOURS.saturday}
-                </AosText>
-                <AosText as="p" delay={160}>
-                  {OFFICE_HOURS.sunday}
-                </AosText>
-              </div>
-            </div>
-          </ScrollAnimation>
         </div>
 
-        <ScrollAnimation delay={80} variant="scale">
-          <div className="bg-panel p-6 sm:p-8 rounded-xl backdrop-blur-sm">
-            <AosText
-              as="h3"
-              delay={40}
-              className="text-lg sm:text-xl font-semibold mb-6 text-fg"
-            >
+        <ScrollAnimation from="right">
+          <div className="bg-panel p-6 sm:p-8 rounded-xl">
+            <h3 className="text-lg sm:text-xl font-semibold mb-6 text-fg">
               Send a Message
-            </AosText>
+            </h3>
 
             <form
               onSubmit={handleSubmit}

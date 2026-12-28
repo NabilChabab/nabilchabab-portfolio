@@ -1,65 +1,51 @@
+import profileImg from "@/assets/me-small.jpg";
 import { CONTACT_INFO } from "@/config/contact";
-import { AosText } from "@/components/ScrollAnimation";
-import { scrollToSection } from "@/utils/scroll";
+import { useGoTo } from "@/hooks/useGoTo";
 import { Github, Linkedin, Mail, Phone } from "lucide-react";
 
 const pageLinks = [
-  { name: "Home", id: "home" },
-  { name: "About", id: "about" },
   { name: "Projects", id: "projects" },
   { name: "Experience", id: "experience" },
-  { name: "Education", id: "education" },
   { name: "Skills", id: "skills" },
-  { name: "Languages", id: "languages" },
+  { name: "About", id: "about" },
+  { name: "Chef Series", id: "/chef-series" },
+  { name: "Training", id: "/training" },
   { name: "Contact", id: "contact" },
 ];
 
-const column1 = pageLinks.slice(0, 3);
-const column2 = pageLinks.slice(3, 6);
-const column3 = pageLinks.slice(6, 8);
-
-const FooterLink = ({ id, name }) => (
-  <button
-    type="button"
-    onClick={() => scrollToSection(id)}
-    className="block text-sm text-muted hover:text-fg transition-colors mb-2 text-left"
-  >
-    {name}
-  </button>
-);
-
 const Footer = () => {
+  const goTo = useGoTo();
   const currentYear = new Date().getFullYear();
 
   return (
     <footer className="relative mt-24">
-      <div className="absolute inset-0 bg-chrome-mid backdrop-blur-xl" />
+      <div className="absolute inset-0 bg-chrome-mid" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 py-12">
           <div className="space-y-4">
             <button
               type="button"
-              onClick={() => scrollToSection("home")}
+              onClick={() => goTo("home")}
               className="flex items-center space-x-3"
             >
               <img
-                src={`${import.meta.env.BASE_URL}favicon-32x32.png`}
+                src={profileImg}
                 alt=""
-                className="w-8 h-8 rounded-full object-cover"
+                width={44}
+                height={44}
+                className="h-11 w-11 rounded-full border border-hairline-strongest p-[3px]"
                 aria-hidden="true"
               />
               <span className="text-xl font-bold text-fg">Nabil Chabab</span>
             </button>
-            <AosText as="p" delay={60} className="text-sm text-muted">
-              Software Developer — Web & Mobile, based in Morocco.
-            </AosText>
+            <p className="text-sm text-muted">
+              Software Developer, Web & Mobile, based in Morocco.
+            </p>
           </div>
 
           <div className="space-y-4">
-            <AosText as="h3" delay={80} className="text-sm font-semibold text-fg">
-              Contact
-            </AosText>
+            <h3 className="text-sm font-semibold text-fg">Contact</h3>
             <ul className="space-y-3">
               <li>
                 <a
@@ -85,32 +71,24 @@ const Footer = () => {
           </div>
 
           <div className="space-y-4">
-            <AosText as="h3" delay={100} className="text-sm font-semibold text-fg">
-              Quick Links
-            </AosText>
-            <div className="grid grid-cols-3 gap-x-6 gap-y-3">
-              <div>
-                {column1.map((link) => (
-                  <FooterLink key={link.id} {...link} />
-                ))}
-              </div>
-              <div>
-                {column2.map((link) => (
-                  <FooterLink key={link.id} {...link} />
-                ))}
-              </div>
-              <div>
-                {column3.map((link) => (
-                  <FooterLink key={link.id} {...link} />
-                ))}
-              </div>
-            </div>
+            <h3 className="text-sm font-semibold text-fg">Quick Links</h3>
+            <ul className="space-y-2">
+              {pageLinks.map(({ id, name }) => (
+                <li key={id}>
+                  <button
+                    type="button"
+                    onClick={() => goTo(id)}
+                    className="text-sm text-muted hover:text-fg transition-colors"
+                  >
+                    {name}
+                  </button>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="space-y-4">
-            <AosText as="h3" delay={120} className="text-sm font-semibold text-fg">
-              Social
-            </AosText>
+            <h3 className="text-sm font-semibold text-fg">Social</h3>
             <div className="flex space-x-4">
               <a
                 href={CONTACT_INFO.github}
@@ -146,19 +124,9 @@ const Footer = () => {
             <p className="text-sm text-muted">
               © {currentYear} Nabil Chabab. All rights reserved.
             </p>
-            <div className="flex space-x-6 mt-4 md:mt-0">
-              <span className="text-sm text-muted flex items-center gap-2">
-                <svg
-                  className="w-3 h-3"
-                  fill="currentColor"
-                  viewBox="0 0 32 32"
-                  aria-hidden="true"
-                >
-                  <path d="M12 1L24 22H0L12 1Z" />
-                </svg>
-                Nabil&apos;s Portfolio
-              </span>
-            </div>
+            <p className="mt-4 text-sm text-muted md:mt-0">
+              Cooked in Morocco.
+            </p>
           </div>
         </div>
       </div>

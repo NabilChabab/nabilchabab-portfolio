@@ -1,0 +1,149 @@
+import profileImg from "@/assets/me-512.webp";
+import { ScrollAnimation } from "@/components/ScrollAnimation";
+import TrainingForm from "@/components/TrainingForm";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { schools, training } from "@/config/training";
+import { whatsappLink } from "@/utils/helpers";
+import { scrollToSection } from "@/utils/scroll";
+import { Check } from "lucide-react";
+import { useState } from "react";
+
+const Training = () => {
+  const [lang, setLang] = useState("fr");
+  const t = training[lang];
+
+  const whatsappButton = (
+    <a
+      href={whatsappLink(t.whatsappText)}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="btn btn-whatsapp"
+    >
+      <WhatsAppIcon className="h-5 w-5" />
+      {t.whatsapp}
+    </a>
+  );
+
+  return (
+    <div lang={lang}>
+      <header className="mx-auto flex max-w-4xl flex-col items-center px-4 pt-24 text-center sm:px-6">
+        <div role="group" aria-label="Language" className="flex gap-1">
+          {["fr", "en"].map((code) => (
+            <button
+              key={code}
+              type="button"
+              onClick={() => setLang(code)}
+              aria-pressed={lang === code}
+              className={`min-h-11 rounded-full px-4 text-sm font-semibold ${lang === code ? "bg-ghost text-fg" : "text-muted hover:text-fg"}`}
+            >
+              {code === "fr" ? "Français" : "English"}
+            </button>
+          ))}
+        </div>
+        <ScrollAnimation from="zoom">
+          <img
+            src={profileImg}
+            alt="Nabil Chabab"
+            width={224}
+            height={224}
+            className="mt-6 h-48 w-48 rounded-full border border-hairline-strongest p-1.5 sm:h-56 sm:w-56"
+          />
+        </ScrollAnimation>
+        <ScrollAnimation
+          as="h1"
+          delay={100}
+          className="font-display mt-8 text-6xl text-fg sm:text-8xl"
+        >
+          {t.title}
+        </ScrollAnimation>
+        <ScrollAnimation
+          as="p"
+          delay={180}
+          className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-soft"
+        >
+          {t.lead}
+        </ScrollAnimation>
+        <ul className="mt-6 flex flex-wrap justify-center gap-x-7 gap-y-2 text-fg">
+          {t.facts.map((fact) => (
+            <li key={fact} className="flex items-center gap-2">
+              <Check className="h-4 w-4 text-accent" aria-hidden="true" />
+              {fact}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => scrollToSection("reserve")}
+            className="btn btn-primary"
+          >
+            {t.reserve}
+          </button>
+          {whatsappButton}
+        </div>
+      </header>
+
+      <section className="section">
+        <ScrollAnimation as="h2" className="section-title text-center">
+          {t.offersTitle}
+        </ScrollAnimation>
+        <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2">
+          {t.offers.map((offer, index) => (
+            <ScrollAnimation
+              key={offer.title}
+              from={index % 2 ? "right" : "left"}
+            >
+              <img
+                src={offer.image}
+                alt={offer.alt}
+                width={1280}
+                height={800}
+                loading="lazy"
+                className="w-full rounded-2xl border border-hairline"
+              />
+              <h3 className="font-display mt-6 text-3xl text-fg sm:text-4xl">
+                {offer.title}
+              </h3>
+              <p className="mt-3 max-w-xl text-lg leading-relaxed text-muted-soft">
+                {offer.text}
+              </p>
+            </ScrollAnimation>
+          ))}
+        </div>
+        <p className="mt-10 text-center text-sm text-muted">{t.illustration}</p>
+      </section>
+
+      <section className="section text-center">
+        <ScrollAnimation as="h2" className="section-title">
+          {t.whoTitle}
+        </ScrollAnimation>
+        <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-soft">
+          {t.who}
+        </p>
+        <ul className="mt-8 flex flex-wrap justify-center gap-x-10 gap-y-4">
+          {schools.map((school) => (
+            <li key={school} className="font-display text-3xl text-fg">
+              {school}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="reserve" className="section">
+        <div className="mx-auto max-w-3xl">
+          <ScrollAnimation as="h2" className="section-title text-center">
+            {t.formTitle}
+          </ScrollAnimation>
+          <p className="mx-auto mb-10 mt-5 max-w-xl text-center text-lg text-muted-soft">
+            {t.formLead}
+          </p>
+          <ScrollAnimation>
+            <TrainingForm t={t} />
+          </ScrollAnimation>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default Training;

@@ -1,229 +1,91 @@
-import cvPdf from "@/assets/files/cv_pdf/Nabil_CHABAB_Dev_CV-1.pdf";
-import { AosText } from "@/components/ScrollAnimation";
-import { VercelLogo } from "@/components/TechLogos";
+import cvPdf from "@/assets/files/cv_pdf/Nabil_Chabab_CV.pdf";
+import chef from "@/assets/chef.webp";
+import Ticket from "@/components/Ticket";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { CONTACT_INFO } from "@/config/contact";
-import { fetcher, formatRepoCount, isTouchDevice } from "@/utils/helpers";
 import { scrollToSection } from "@/utils/scroll";
-import {
-  Check,
-  Copy,
-  FileDown,
-  Github,
-  Linkedin,
-  MessageCircle,
-  User,
-} from "lucide-react";
-import AOS from "aos";
-import { useEffect, useState } from "react";
-import useSWR from "swr";
+import { ArrowDown, FileDown, Github, Linkedin } from "lucide-react";
 
-const GITHUB_API = `https://api.github.com/users/${import.meta.env.VITE_GITHUB_USERNAME || "NabilChabab"}`;
+const socials = [
+  { label: "GitHub", href: CONTACT_INFO.github, Icon: Github },
+  { label: "LinkedIn", href: CONTACT_INFO.linkedin, Icon: Linkedin },
+  {
+    label: "WhatsApp",
+    href: `https://wa.me/${CONTACT_INFO.whatsapp}`,
+    Icon: WhatsAppIcon,
+  },
+];
 
-const Home = () => {
-  const [copied, setCopied] = useState(false);
+const Home = () => (
+  <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pt-24 sm:px-6 lg:min-h-screen lg:grid-cols-[1.1fr_1fr] lg:gap-6 lg:px-8 lg:pt-16">
+    <div className="hero-enter">
+      <h1 className="font-display text-[clamp(4.5rem,11vw,10rem)] text-fg">
+        Nabil
+        <br />
+        Chabab
+      </h1>
+      <p className="mt-5 text-2xl font-semibold text-accent sm:text-3xl">
+        Software Developer, Web &amp; Mobile
+      </p>
+      <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted-soft">
+        I cook web platforms, mobile apps and the APIs behind them. A lot of my
+        apps are live on the stores, and more are on the stove.
+      </p>
 
-  const { data: githubData } = useSWR(GITHUB_API, fetcher, {
-    revalidateOnFocus: false,
-    dedupingInterval: 300000,
-    shouldRetryOnError: true,
-    errorRetryCount: 3,
-  });
-
-  const displayRepos = formatRepoCount(githubData?.public_repos ?? 0);
-
-  // Hero is already in view on load — replay AOS so the entrance is visible
-  useEffect(() => {
-    const root = document.getElementById("home");
-    if (!root) return;
-
-    const els = root.querySelectorAll("[data-aos]");
-    els.forEach((el) => el.classList.remove("aos-animate"));
-    void root.offsetHeight;
-
-    const t = setTimeout(() => {
-      els.forEach((el) => el.classList.add("aos-animate"));
-      AOS.refresh();
-    }, 80);
-
-    return () => clearTimeout(t);
-  }, []);
-
-  const copyToClipboard = async () => {
-    try {
-      await navigator.clipboard.writeText(CONTACT_INFO.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // silent fail
-    }
-  };
-
-  const handleEmailClick = () => {
-    if (isTouchDevice()) {
-      window.location.href = `mailto:${CONTACT_INFO.email}`;
-    } else {
-      copyToClipboard();
-    }
-  };
-
-  return (
-    <div className="min-h-screen flex items-center justify-center px-4 mt-7 sm:mt-0 md:mt-3 lg:mt-5">
-      <div className="text-center relative z-10 max-w-4xl mx-auto">
-        <AosText
-          as="h1"
-          animation="fade-up"
-          delay={0}
-          duration={500}
-          className="text-4xl sm:text-6xl md:text-8xl font-bold mb-4 sm:mb-6 relative tracking-tighter text-fg"
+      <div className="mt-8 flex flex-wrap gap-3">
+        <button
+          type="button"
+          onClick={() => scrollToSection("projects")}
+          className="btn btn-primary"
         >
-          Nabil Chabab
-        </AosText>
-
-        <AosText
-          as="h2"
-          animation="fade-up"
-          delay={80}
-          duration={500}
-          className="text-2xl sm:text-4xl md:text-6xl font-bold mb-4 sm:mb-6 relative tracking-tighter text-fg"
+          See my projects
+          <ArrowDown className="h-4 w-4" aria-hidden="true" />
+        </button>
+        <a
+          href={cvPdf}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-ghost"
         >
-          Software Developer Web & Mobile
-        </AosText>
+          <FileDown className="h-4 w-4" aria-hidden="true" />
+          Download CV
+        </a>
+      </div>
 
-        <AosText
-          as="p"
-          animation="fade-up"
-          delay={160}
-          duration={500}
-          className="text-lg sm:text-xl md:text-2xl text-muted mb-4 sm:mb-5 max-w-2xl mx-auto px-2 sm:px-4"
-        >
-          Software Developer building modern web & mobile applications with
-          clean architecture and great user experience.
-        </AosText>
-
-        <AosText
-          as="div"
-          animation="fade-up"
-          delay={240}
-          duration={500}
-          className="flex flex-col items-center gap-4 sm:gap-6"
-        >
-          <div className="flex justify-center space-x-3 sm:space-x-4">
+      <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+        {socials.map(({ label, href, Icon }) => (
+          <li key={label}>
             <a
-              href={cvPdf}
+              href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 sm:px-6 py-2.5 sm:py-3 bg-cta text-cta rounded-full text-sm sm:text-base font-medium hover:bg-cta-hover transition-colors flex items-center gap-2"
+              className="inline-flex items-center gap-2 text-sm text-muted hover:text-fg"
             >
-              <FileDown className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
-              Download CV
+              <Icon className="h-4 w-4" aria-hidden="true" />
+              {label}
             </a>
-            <button
-              type="button"
-              onClick={() => scrollToSection("about")}
-              className="px-4 sm:px-6 py-2.5 sm:py-3 bg-ghost text-fg rounded-full text-sm sm:text-base font-medium hover:bg-ghost-hover transition-colors flex items-center gap-2"
-            >
-              <User className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
-              About Me
-            </button>
-          </div>
-
-          <button
-            onClick={handleEmailClick}
-            className="group relative flex items-center gap-2 py-2 pl-8 pr-4 hover:bg-transparent transition-all cursor-copy sm:cursor-pointer"
-            aria-label={`Email: ${CONTACT_INFO.email}`}
-          >
-            <div className="absolute left-0 flex items-center">
-              <div className="w-3 text-muted-dim group-hover:text-fg transition-colors">
-                <VercelLogo />
-              </div>
-              <span className="text-lg font-mono text-muted ml-3 group-hover:text-fg transition-colors">
-                ~
-              </span>
-            </div>
-            <span className="text-muted group-hover:text-fg transition-colors ml-4 sm:text-base">
-              {CONTACT_INFO.email}
-            </span>
-            <div className="opacity-0 group-hover:opacity-100 transition-opacity ml-1 hidden sm:block">
-              {copied ? (
-                <Check className="w-4 h-4 text-success" aria-hidden="true" />
-              ) : (
-                <Copy
-                  className="w-4 h-4 text-muted hover:text-fg transition-colors"
-                  aria-hidden="true"
-                />
-              )}
-            </div>
-          </button>
-        </AosText>
-
-        <div className="grid grid-cols-3 justify-items-center gap-6 mt-8 sm:mt-12 max-w-xs sm:max-w-none mx-auto">
-          <AosText
-            as="a"
-            animation="fade-up"
-            delay={320}
-            duration={500}
-            href={CONTACT_INFO.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex flex-col items-center group w-full"
-            aria-label="Visit GitHub profile"
-          >
-            <div className="p-3 rounded-xl mb-2 w-full max-w-[200px] transition-transform duration-200 group-hover:-translate-y-1">
-              <Github className="w-5 h-5 sm:w-6 sm:h-6 text-muted group-hover:text-fg transition-colors mx-auto" />
-            </div>
-            <span className="text-base sm:text-lg font-semibold text-fg">
-              {displayRepos}
-            </span>
-            <span className="text-xs sm:text-sm text-muted">
-              GitHub Projects
-            </span>
-          </AosText>
-
-          <AosText
-            as="a"
-            animation="fade-up"
-            delay={380}
-            duration={500}
-            href={CONTACT_INFO.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex flex-col items-center group w-full"
-            aria-label="Visit LinkedIn profile"
-          >
-            <div className="p-3 rounded-xl mb-2 w-full max-w-[200px] transition-transform duration-200 group-hover:-translate-y-1">
-              <Linkedin className="w-5 h-5 sm:w-6 sm:h-6 text-muted group-hover:text-fg transition-colors mx-auto" />
-            </div>
-            <span className="text-base sm:text-lg font-semibold text-fg">
-              {CONTACT_INFO.linkedInFollowers}
-            </span>
-            <span className="text-xs sm:text-sm text-muted">
-              LinkedIn Followers
-            </span>
-          </AosText>
-
-          <AosText
-            as="a"
-            animation="fade-up"
-            delay={440}
-            duration={500}
-            href={`https://wa.me/${CONTACT_INFO.whatsapp}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex flex-col items-center group w-full"
-            aria-label="Contact via WhatsApp"
-          >
-            <div className="p-3 rounded-xl mb-2 w-full max-w-[200px] transition-transform duration-200 group-hover:-translate-y-1">
-              <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6 text-muted group-hover:text-fg transition-colors mx-auto" />
-            </div>
-            <span className="text-base sm:text-lg font-semibold text-fg">24x7</span>
-            <span className="text-xs sm:text-sm text-muted">
-              WhatsApp Me
-            </span>
-          </AosText>
-        </div>
-      </div>
+          </li>
+        ))}
+      </ul>
     </div>
-  );
-};
+
+    <div className="hero-stage hero-enter">
+      <img
+        src={chef}
+        alt="Cartoon of Nabil Chabab"
+        width={780}
+        height={795}
+        decoding="async"
+        className="hero-chef"
+      />
+      <Ticket
+        className="hero-ticket"
+        title="TODAY'S MENU"
+        lines={["1x web platform", "1x mobile app", "1x clean API"]}
+        note="Served hot"
+      />
+    </div>
+  </div>
+);
 
 export default Home;

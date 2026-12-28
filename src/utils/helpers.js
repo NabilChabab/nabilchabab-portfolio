@@ -1,17 +1,7 @@
-export const fetcher = async (url) => {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`Fetch failed: ${res.status}`);
-  return res.json();
-};
+import { CONTACT_INFO } from "@/config/contact";
 
-export const formatRepoCount = (count) => {
-  if (count < 5) return count.toString();
-  return `${Math.floor(count / 5) * 5}+`;
-};
-
-export const isTouchDevice = () =>
-  typeof window !== "undefined" &&
-  (navigator.maxTouchPoints > 0 || "ontouchstart" in window);
+export const whatsappLink = (text) =>
+  `https://wa.me/${CONTACT_INFO.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const validateContactForm = (data) => {
   const errors = {};

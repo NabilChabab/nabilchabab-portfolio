@@ -1,63 +1,83 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-                            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nabilchabab.vercel.app/</loc>
-    <lastmod>2026-08-04</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-28</lastmod>
     <priority>1.0</priority>
   </url>
-
   <url>
-    <loc>https://nabilchabab.vercel.app/about</loc>
-    <lastmod>2026-08-04</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://nabilchabab.vercel.app/projects/brimscore</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nabilchabab.vercel.app/projects/profynd</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nabilchabab.vercel.app/projects/classiq</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nabilchabab.vercel.app/projects/diarna</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nabilchabab.vercel.app/projects/leanwe</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nabilchabab.vercel.app/projects/rahti-f-dari</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nabilchabab.vercel.app/projects/defi</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nabilchabab.vercel.app/projects/tanaqol</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nabilchabab.vercel.app/projects/s7i7a</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nabilchabab.vercel.app/projects/citronix</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nabilchabab.vercel.app/training</loc>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.9</priority>
   </url>
-
   <url>
-    <loc>https://nabilchabab.vercel.app/projects</loc>
-    <lastmod>2026-08-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://nabilchabab.vercel.app/skills</loc>
-    <lastmod>2026-08-04</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://nabilchabab.vercel.app/chef-series</loc>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
   </url>
-
   <url>
-    <loc>https://nabilchabab.vercel.app/experience</loc>
-    <lastmod>2026-08-04</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://nabilchabab.vercel.app/chef-series/how-spicy</loc>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
   </url>
-
   <url>
-    <loc>https://nabilchabab.vercel.app/education</loc>
-    <lastmod>2026-08-04</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://nabilchabab.vercel.app/certificates</loc>
-    <lastmod>2026-08-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://nabilchabab.vercel.app/contact</loc>
-    <lastmod>2026-08-04</lastmod>
-    <changefreq>yearly</changefreq>
+    <loc>https://nabilchabab.vercel.app/chef-series/who-tastes</loc>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
   </url>
-
+  <url>
+    <loc>https://nabilchabab.vercel.app/chef-series/30-features</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+  </url>
 </urlset>

@@ -87,7 +87,7 @@ In repo **Settings → Pages**, source branch must be **`gh-pages`** / **`/`**.
 
 ## 📞 Contact
 
-[![Email](https://img.shields.io/badge/Email-nabil.chabab%40gmail.com-red?style=flat-square&logo=gmail)](mailto:nabil.chabab@gmail.com)
+[![Email](https://img.shields.io/badge/Email-nabil.chababnabil%40gmail.com-red?style=flat-square&logo=gmail)](mailto:nabil.chababnabil@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-NabilChabab-blue?style=flat-square&logo=linkedin)](https://linkedin.com/in/NabilChabab)
 [![GitHub](https://img.shields.io/badge/GitHub-NabilChabab-black?style=flat-square&logo=github)](https://github.com/NabilChabab)
 

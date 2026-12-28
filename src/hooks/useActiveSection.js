@@ -1,34 +1,31 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 
-export const useActiveSection = (sectionIds, offset = 120) => {
-  const [activeId, setActiveId] = useState(sectionIds[0] ?? "home");
+/** Nav id of the current page, or of the section in the middle of the screen. */
+export const useActiveSection = (sectionIds) => {
+  const { pathname } = useLocation();
+  const [activeId, setActiveId] = useState(null);
 
   useEffect(() => {
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
-
-    if (!elements.length) return undefined;
+    if (pathname === "/") setActiveId(null);
+    else if (pathname.startsWith("/projects/")) setActiveId("projects");
+    else setActiveId(`/${pathname.split("/")[1]}`);
 
     const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible[0]?.target?.id) {
-          setActiveId(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: `-${offset}px 0px -40% 0px`,
-        threshold: [0.15, 0.35, 0.55],
-      },
+      (entries) =>
+        entries.forEach(({ isIntersecting, target }) => {
+          if (isIntersecting) setActiveId(target.id);
+          else setActiveId((prev) => (prev === target.id ? null : prev));
+        }),
+      { rootMargin: "-45% 0px -54% 0px" },
     );
 
-    elements.forEach((el) => observer.observe(el));
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
     return () => observer.disconnect();
-  }, [sectionIds, offset]);
+  }, [sectionIds, pathname]);
 
   return activeId;
 };

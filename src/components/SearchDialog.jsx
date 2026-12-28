@@ -1,19 +1,23 @@
 import { searchData } from "@/config/searchData";
-import { scrollToSection } from "@/utils/scroll";
+import { useGoTo } from "@/hooks/useGoTo";
 import { ArrowRight, Command, Search } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const isMac = () =>
   typeof navigator !== "undefined" &&
   (/Mac|iPod|iPhone|iPad/.test(navigator.platform) ||
     navigator.userAgentData?.platform === "macOS");
 
-const goToResult = (path) => {
-  const id = path.replace(/^#/, "").replace(/^\//, "") || "home";
-  scrollToSection(id);
-};
-
 const SearchDialog = ({ iconOnly = false }) => {
+  const navigate = useNavigate();
+  const goTo = useGoTo();
+  const goToResult = useCallback(
+    (path) => (path.startsWith("#") ? goTo(path.slice(1)) : navigate(path)),
+    [goTo, navigate],
+  );
+  // The navbar holds one trigger per screen size: only the visible one reacts
+  const triggerRef = useRef(null);
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [results, setResults] = useState(searchData);
@@ -28,7 +32,7 @@ const SearchDialog = ({ iconOnly = false }) => {
     const handleKeyDown = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault();
-        setIsOpen((prev) => !prev);
+        if (isOpen || triggerRef.current?.offsetParent) setIsOpen(!isOpen);
       }
 
       if (!isOpen) return;
@@ -55,7 +59,7 @@ const SearchDialog = ({ iconOnly = false }) => {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, results, selectedIndex]);
+  }, [goToResult, isOpen, results, selectedIndex]);
 
   useEffect(() => {
     if (searchQuery) {
@@ -80,6 +84,7 @@ const SearchDialog = ({ iconOnly = false }) => {
     if (iconOnly) {
       return (
         <button
+          ref={triggerRef}
           onClick={() => setIsOpen(true)}
           className="p-2 text-muted hover:text-fg transition-colors"
           aria-label="Open search"
@@ -91,6 +96,7 @@ const SearchDialog = ({ iconOnly = false }) => {
 
     return (
       <button
+        ref={triggerRef}
         onClick={() => setIsOpen(true)}
         className="flex items-center justify-between gap-2 px-4 py-1.5 w-56 lg:w-72 xl:w-80 text-muted hover:text-fg transition-colors bg-ghost hover:bg-surface-5 rounded-lg border border-hairline hover:border-hairline-stronger"
       >
@@ -125,7 +131,7 @@ const SearchDialog = ({ iconOnly = false }) => {
               <Search className="w-5 h-5 text-muted" />
               <input
                 type="text"
-                placeholder="Search sections..."
+                placeholder="Search projects and sections..."
                 className="w-full px-4 py-4 text-fg bg-transparent border-0 focus:outline-none focus:ring-0"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -138,9 +144,7 @@ const SearchDialog = ({ iconOnly = false }) => {
 
             <div className="max-h-[60vh] overflow-y-auto">
               {results.length === 0 ? (
-                <div className="p-4 text-sm text-muted">
-                  No results found.
-                </div>
+                <div className="p-4 text-sm text-muted">No results found.</div>
               ) : (
                 <div className="py-2">
                   {results.map((result, index) => (
