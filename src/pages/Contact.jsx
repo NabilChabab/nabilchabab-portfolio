@@ -1,7 +1,9 @@
 import { CONTACT_INFO } from "@/config/contact";
 import { ScrollAnimation } from "@/components/ScrollAnimation";
+import HoneypotField from "@/components/HoneypotField";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { validateContactForm } from "@/utils/helpers";
+import { sendForm } from "@/utils/sendForm";
 import {
   Clock,
   Github,
@@ -15,10 +17,9 @@ import { useState } from "react";
 
 const INITIAL_FORM = { name: "", email: "", subject: "", message: "" };
 
-const openMailto = ({ name, email, subject, message }) => {
+const mailtoLink = ({ name, email, subject, message }) => {
   const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-  const href = `mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  window.location.href = href;
+  return `mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 };
 
 const Contact = () => {
@@ -26,7 +27,7 @@ const Contact = () => {
   const [errors, setErrors] = useState({});
   const [submitStatus, setSubmitStatus] = useState("idle");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitStatus("idle");
 
@@ -36,10 +37,15 @@ const Contact = () => {
       return;
     }
 
-    openMailto(formData);
-    setFormData(INITIAL_FORM);
     setErrors({});
-    setSubmitStatus("success");
+    setSubmitStatus("sending");
+    const { website } = Object.fromEntries(new FormData(e.currentTarget));
+    if (await sendForm("contact", { ...formData, website })) {
+      setFormData(INITIAL_FORM);
+      setSubmitStatus("success");
+    } else {
+      setSubmitStatus("failed");
+    }
   };
 
   const handleChange = (field) => (e) => {
@@ -180,9 +186,10 @@ const Contact = () => {
 
             <form
               onSubmit={handleSubmit}
-              className="space-y-5 sm:space-y-6"
+              className="relative space-y-5 sm:space-y-6"
               noValidate
             >
+              <HoneypotField />
               <div className="grid md:grid-cols-2 gap-5 sm:gap-6">
                 <div>
                   <label
@@ -260,26 +267,30 @@ const Contact = () => {
                 )}
               </div>
 
-              {submitStatus === "success" && (
-                <div className="p-4 bg-green-500/10 border border-green-500/20 rounded-lg text-green-400 text-sm">
-                  Your email client should open with the message ready to send.
-                  If it didn&apos;t, email me at{" "}
-                  <a
-                    href={`mailto:${CONTACT_INFO.email}`}
-                    className="underline hover:text-green-300"
-                  >
-                    {CONTACT_INFO.email}
-                  </a>
-                  .
-                </div>
-              )}
+              <div role="status">
+                {submitStatus === "success" && (
+                  <p className="rounded-lg border border-green-500/40 bg-green-500/10 p-4 text-sm text-fg">
+                    Thank you! Your message is sent. I will reply by email.
+                  </p>
+                )}
+                {submitStatus === "failed" && (
+                  <p className="rounded-lg border border-red-500/40 bg-red-500/10 p-4 text-sm text-fg">
+                    Your message was not sent. Try again, or{" "}
+                    <a href={mailtoLink(formData)} className="underline">
+                      send it from your email app
+                    </a>
+                    .
+                  </p>
+                )}
+              </div>
 
               <button
                 type="submit"
-                className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-cta text-cta rounded-lg font-medium hover:bg-cta-hover transition-colors text-sm sm:text-base"
+                disabled={submitStatus === "sending"}
+                className="w-full disabled:opacity-60 flex items-center justify-center gap-2 px-6 py-3 bg-cta text-cta rounded-lg font-medium hover:bg-cta-hover transition-colors text-sm sm:text-base"
               >
                 <Send className="w-4 h-4" />
-                Send Message
+                {submitStatus === "sending" ? "Sending..." : "Send Message"}
               </button>
             </form>
           </div>

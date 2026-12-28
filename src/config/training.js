@@ -50,8 +50,9 @@ export const training = {
     who: "Pour les étudiants en Développement Digital à l'OFPPT / ISTA, en 1ère et 2ème année, et pour ceux de l'ENSA, l'EMSI, la CMC et l'EST. Et pour tous les développeurs juniors.",
     formTitle: "Réserve ta place",
     formLead:
-      "Remplis le formulaire. WhatsApp s'ouvre avec ton message déjà écrit : il te reste à appuyer sur Envoyer.",
+      "Remplis le formulaire et je te réponds pour fixer ta première séance.",
     name: "Nom complet",
+    contact: "WhatsApp ou e-mail",
     school: "École",
     level: "Niveau",
     levels: [
@@ -72,11 +73,15 @@ export const training = {
     messageHint: "Tes disponibilités, ta question...",
     choose: "Choisir",
     other: "Autre",
-    submit: "Envoyer sur WhatsApp",
-    email: "Envoyer par e-mail",
-    sent: "WhatsApp ou ton e-mail devrait s'ouvrir avec ton message. Rien ne s'ouvre ? Écris-moi à",
+    submit: "Envoyer ma demande",
+    sending: "Envoi en cours...",
+    submitWhatsapp: "Envoyer sur WhatsApp",
+    sent: "Merci ! Ta demande est bien envoyée. Je te réponds bientôt.",
+    failed:
+      "La demande n'est pas partie. Réessaie, utilise WhatsApp, ou écris-moi à",
+    opened:
+      "WhatsApp devrait s'ouvrir avec ton message. Rien ne s'ouvre ? Écris-moi à",
     intro: "Salam Nabil, je veux réserver une place pour tes cours en ligne.",
-    subject: "Réservation cours en ligne",
   },
   en: {
     title: "Learn to code, 1 to 1",
@@ -120,9 +125,9 @@ export const training = {
     whoTitle: "Who is it for?",
     who: "For Digital Development students at OFPPT / ISTA, 1st and 2nd year, and for students at ENSA, EMSI, CMC and EST. And for every junior developer.",
     formTitle: "Reserve your place",
-    formLead:
-      "Fill in the form. WhatsApp opens with your message already written: you only need to press Send.",
+    formLead: "Fill in the form and I will reply to plan your first session.",
     name: "Full name",
+    contact: "WhatsApp or email",
     school: "School",
     level: "Level",
     levels: ["1st year", "2nd year", "3rd year or more", "I'm not a student"],
@@ -138,10 +143,14 @@ export const training = {
     messageHint: "When you are free, your question...",
     choose: "Choose",
     other: "Other",
-    submit: "Send on WhatsApp",
-    email: "Send by email",
-    sent: "WhatsApp or your email should open with your message. Nothing opened? Write to me at",
+    submit: "Send my request",
+    sending: "Sending...",
+    submitWhatsapp: "Send on WhatsApp",
+    sent: "Thank you! Your request is sent. I will reply soon.",
+    failed:
+      "The request was not sent. Try again, use WhatsApp, or write to me at",
+    opened:
+      "WhatsApp should open with your message. Nothing opened? Write to me at",
     intro: "Hi Nabil, I want to reserve a place for your online classes.",
-    subject: "Online classes booking",
   },
 };

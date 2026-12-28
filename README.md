@@ -14,7 +14,7 @@ A client-side personal portfolio built with **React + Vite** — dark UI, 3D Web
 ## ✨ Features
 
 - 🎨 &nbsp;Dark UI with 3D WebGL background (OGL)
-- 💬 &nbsp;Contact form (opens your email client via mailto)
+- 💬 &nbsp;Contact and training forms that arrive by email (`api/contact.js`)
 - 🔍 &nbsp;`Ctrl+K` smart search across all pages
 - 📈 &nbsp;Live GitHub repo count via SWR
 - 🤖 &nbsp;Full SEO — sitemap, OG tags, JSON-LD, PWA manifest
@@ -71,6 +71,9 @@ Production builds use `base: "/"`. Do **not** set `VITE_BASE_PATH` on Vercel.
 ```env
 VITE_GITHUB_USERNAME=NabilChabab
 ```
+
+The forms need `SMTP_USER` and `SMTP_PASS` (a Google app password) in the
+Vercel environment variables. See `.env.example`.
 
 ### GitHub Pages
 
