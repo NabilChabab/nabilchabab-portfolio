@@ -19,9 +19,8 @@ const socials = [
 const Home = () => (
   <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pt-24 sm:px-6 lg:min-h-screen lg:grid-cols-[1.1fr_1fr] lg:gap-6 lg:px-8 lg:pt-16">
     <div className="hero-enter">
-      <h1 className="font-display text-[clamp(4.5rem,11vw,10rem)] text-fg">
-        Nabil
-        <br />
+      <h1 className="font-display whitespace-nowrap text-[min(18vw,8.5rem)] text-fg lg:text-[clamp(4.5rem,11vw,10rem)]">
+        Nabil <br className="hidden lg:inline" />
         Chabab
       </h1>
       <p className="mt-5 text-2xl font-semibold text-accent sm:text-3xl">
@@ -32,7 +31,7 @@ const Home = () => (
         apps are live on the stores, and more are on the stove.
       </p>
 
-      <div className="mt-8 flex flex-wrap gap-3">
+      <div className="btn-row mt-8">
         <button
           type="button"
           onClick={() => scrollToSection("projects")}

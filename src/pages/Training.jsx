@@ -71,7 +71,7 @@ const Training = () => {
             </li>
           ))}
         </ul>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <div className="btn-row mt-8 w-full justify-center">
           <button
             type="button"
             onClick={() => scrollToSection("reserve")}

@@ -37,7 +37,7 @@
 
   --panel: rgba(31, 41, 55, 0.5);
   --panel-hover: rgba(31, 41, 55, 0.7);
-  --panel-solid: #111827;
+  --panel-solid: #10151c;
 
   --cta-bg: var(--accent);
   --cta-fg: var(--accent-fg);
@@ -148,6 +148,69 @@ body {
   background-color: var(--surface-3);
 }
 
+.site-bar {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0
+    env(safe-area-inset-left);
+}
+
+.bottom-nav {
+  @apply fixed inset-x-4 z-40 mx-auto max-w-sm rounded-full border p-1.5 backdrop-blur-md;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  border-color: var(--border-strong);
+  background-color: color-mix(in srgb, var(--panel-solid) 85%, transparent);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* One shape behind the icons. The side that leads moves faster than the one
+   that follows, so it stretches on the way and takes its form back on arrival */
+.bottom-nav-shape {
+  --lead: 0.28s cubic-bezier(0.3, 0.7, 0.3, 1);
+  --follow: 0.55s cubic-bezier(0.3, 1.25, 0.5, 1);
+  position: absolute;
+  inset-block: 0;
+  border-radius: 999px;
+  background-color: var(--accent);
+  transition:
+    left var(--follow),
+    right var(--lead),
+    opacity 0.2s;
+}
+.bottom-nav-shape[data-direction="left"] {
+  transition:
+    left var(--lead),
+    right var(--follow),
+    opacity 0.2s;
+}
+
+.bottom-nav-link {
+  @apply flex h-12 w-full items-center justify-center rounded-full;
+  color: var(--muted-soft);
+  transition: color 0.25s;
+}
+.bottom-nav-link[aria-current] {
+  color: var(--accent-fg);
+}
+.bottom-nav-link svg {
+  transition: scale 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.bottom-nav-link:active svg {
+  scale: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottom-nav-shape,
+  .bottom-nav-link svg {
+    transition: none !important;
+  }
+}
+
+/* Keeps the end of the page above the bottom navigation */
+@media (max-width: 1023px) {
+  .site-footer {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+}
+
 .nav-link-active {
   color: var(--fg);
   background-color: var(--surface-5);
@@ -235,6 +298,8 @@ body {
 .app-content {
   position: relative;
   z-index: 1;
+  /* Elements sliding in from the side must not make the page wider on phones */
+  overflow-x: clip;
 }
 
 .timeline-line {
@@ -281,6 +346,18 @@ body {
   }
   .btn {
     @apply inline-flex min-h-11 items-center gap-2 rounded-full px-6 py-2.5 font-semibold transition-colors;
+  }
+  /* Phones: all the buttons share one row */
+  .btn-row {
+    @apply flex gap-2 sm:flex-wrap sm:gap-3;
+  }
+  .btn-row > .btn {
+    @apply max-sm:min-w-0 max-sm:flex-auto max-sm:justify-center max-sm:whitespace-nowrap max-sm:px-3 max-sm:text-sm;
+  }
+  @media (max-width: 359px) {
+    .btn-row > .btn {
+      @apply gap-1 px-2;
+    }
   }
   .btn-primary {
     background-color: var(--accent);

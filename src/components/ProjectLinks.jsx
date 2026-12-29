@@ -1,14 +1,15 @@
-import { ArrowUpRight, Github, Play, Smartphone } from "lucide-react";
+import { AppleIcon, GooglePlayIcon } from "@/components/StoreIcons";
+import { ArrowUpRight, Github } from "lucide-react";
 
 const icons = {
-  appstore: Smartphone,
-  play: Play,
+  appstore: AppleIcon,
+  play: GooglePlayIcon,
   live: ArrowUpRight,
   code: Github,
 };
 
 const ProjectLinks = ({ links, name }) => (
-  <div className="flex flex-wrap gap-3">
+  <div className="btn-row">
     {links.map(({ kind, label, href }, i) => {
       const Icon = icons[kind];
       return (
@@ -20,7 +21,7 @@ const ProjectLinks = ({ links, name }) => (
           aria-label={`${name}: ${label} (new tab)`}
           className={`btn ${i === 0 ? "btn-primary" : "btn-ghost"}`}
         >
-          <Icon className="h-4 w-4" aria-hidden="true" />
+          <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
           {label}
         </a>
       );

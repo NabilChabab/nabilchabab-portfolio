@@ -126,7 +126,7 @@ const SearchDialog = ({ iconOnly = false }) => {
           onClick={() => setIsOpen(false)}
         />
         <div className="inline-block w-full max-w-2xl mt-24 text-left align-middle transition-all transform">
-          <div className="relative bg-panel-solid rounded-xl shadow-2xl">
+          <div className="relative overflow-hidden rounded-2xl border border-hairline bg-panel-solid shadow-2xl">
             <div className="flex items-center px-4 border-b border-hairline">
               <Search className="w-5 h-5 text-muted" />
               <input

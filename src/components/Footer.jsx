@@ -18,7 +18,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative mt-24">
+    <footer className="site-footer relative mt-24">
       <div className="absolute inset-0 bg-chrome-mid" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

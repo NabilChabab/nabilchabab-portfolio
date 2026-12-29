@@ -97,7 +97,7 @@ const TrainingForm = ({ t }) => {
           placeholder={t.messageHint}
         />
       </label>
-      <div className="flex flex-wrap gap-3 sm:col-span-2">
+      <div className="btn-row sm:col-span-2">
         <button
           type="submit"
           value="email"
@@ -105,11 +105,19 @@ const TrainingForm = ({ t }) => {
           className="btn btn-primary disabled:opacity-60"
         >
           <Send className="h-4 w-4" aria-hidden="true" />
-          {status === "sending" ? t.sending : t.submit}
+          {status === "sending" ? (
+            t.sending
+          ) : (
+            <>
+              <span className="sm:hidden">{t.submitShort}</span>
+              <span className="hidden sm:inline">{t.submit}</span>
+            </>
+          )}
         </button>
         <button type="submit" value="whatsapp" className="btn btn-whatsapp">
           <WhatsAppIcon className="h-5 w-5" />
-          {t.submitWhatsapp}
+          <span className="sm:hidden">{t.whatsapp}</span>
+          <span className="hidden sm:inline">{t.submitWhatsapp}</span>
         </button>
       </div>
       <p role="status" className="text-fg sm:col-span-2">

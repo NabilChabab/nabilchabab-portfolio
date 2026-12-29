@@ -74,7 +74,8 @@ export const training = {
     choose: "Choisir",
     other: "Autre",
     submit: "Envoyer ma demande",
-    sending: "Envoi en cours...",
+    submitShort: "Envoyer",
+    sending: "Envoi...",
     submitWhatsapp: "Envoyer sur WhatsApp",
     sent: "Merci ! Ta demande est bien envoyée. Je te réponds bientôt.",
     failed:
@@ -144,6 +145,7 @@ export const training = {
     choose: "Choose",
     other: "Other",
     submit: "Send my request",
+    submitShort: "Send",
     sending: "Sending...",
     submitWhatsapp: "Send on WhatsApp",
     sent: "Thank you! Your request is sent. I will reply soon.",
