@@ -1,16 +1,39 @@
 import profileImg from "@/assets/me-512.webp";
 import { ScrollAnimation } from "@/components/ScrollAnimation";
 import TrainingForm from "@/components/TrainingForm";
+import Workshop from "@/components/Workshop";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { schools, training } from "@/config/training";
+import { isWorkshopOpen, workshop } from "@/config/workshop";
 import { whatsappLink } from "@/utils/helpers";
 import { scrollToSection } from "@/utils/scroll";
-import { Check } from "lucide-react";
-import { useState } from "react";
+import { ArrowDown, Check } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 
 const Training = () => {
   const [lang, setLang] = useState("fr");
   const t = training[lang];
+  const { hash } = useLocation();
+  const [workshopOpen] = useState(isWorkshopOpen);
+
+  // Shared links such as /training#workshop open at the right place
+  useEffect(() => {
+    if (!hash) return undefined;
+    let active = true;
+    const stop = () => (active = false);
+    const show = () => active && scrollToSection(hash.slice(1), "instant");
+    show();
+    // Again when the fonts are in, as the text above changes height,
+    // unless the visitor has already moved
+    document.fonts?.ready.then(show);
+    const moves = ["wheel", "touchstart", "keydown"];
+    moves.forEach((type) => window.addEventListener(type, stop));
+    return () => {
+      stop();
+      moves.forEach((type) => window.removeEventListener(type, stop));
+    };
+  }, [hash]);
 
   const whatsappButton = (
     <a
@@ -40,6 +63,20 @@ const Training = () => {
             </button>
           ))}
         </div>
+        {workshopOpen && (
+          <button
+            type="button"
+            onClick={() => scrollToSection("workshop")}
+            className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-hairline-strongest px-5 py-2 text-sm font-semibold text-fg hover:bg-ghost"
+          >
+            <span>
+              <span className="text-accent">{workshop[lang].badge}</span>
+              {" : "}
+              {workshop[lang].whenShort}
+            </span>
+            <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </button>
+        )}
         <ScrollAnimation from="zoom">
           <img
             src={profileImg}
@@ -82,6 +119,8 @@ const Training = () => {
           {whatsappButton}
         </div>
       </header>
+
+      {workshopOpen && <Workshop t={workshop[lang]} />}
 
       <section className="section">
         <ScrollAnimation as="h2" className="section-title text-center">

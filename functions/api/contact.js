@@ -30,6 +30,15 @@ const FORMS = {
       message: { label: "Message", max: 1000, optional: true },
     },
   },
+  workshop: {
+    subject: (f) => `WORKSHOP: ${f.name}`,
+    replyTo: "contact",
+    fields: {
+      name: { label: "Name", max: 80 },
+      contact: { label: "WhatsApp or email", max: 120 },
+      message: { label: "Question", max: 1000, optional: true },
+    },
+  },
 };
 
 // Plain characters only, so an address is always safe in a mail header
@@ -37,8 +46,9 @@ const EMAIL = /^[\w.!#$%&'*+/=?^`{|}~-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/;
 const oneLine = (text) => text.replace(/\s+/g, " ").trim();
 
 // Slows down repeated sending from one address. Memory only, so best effort.
+// Students of one school often share an address, so not too strict.
 const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 5;
+const MAX_PER_WINDOW = 20;
 const recent = new Map();
 const tooMany = (ip) => {
   const now = Date.now();
