@@ -1,27 +1,13 @@
+import { BASE_URL, PAGES } from "@/config/pages";
 import { findProject } from "@/config/projects";
 import { findPost } from "@/config/series";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-const BASE_URL = "https://nabilchabab.tech";
-
 const HOME = {
   title: "Nabil Chabab - Software Developer Web & Mobile",
   description:
     "Nabil Chabab — Software Developer specializing in web & mobile applications. Based in Morocco.",
-};
-
-const PAGES = {
-  "/training": {
-    title: "Cours de développement web en ligne, 1 à 1 - Nabil Chabab",
-    description:
-      "Cours en ligne individuels pour étudiants OFPPT ISTA, ENSA, EMSI, CMC et EST : bases, projets, EFM, projet de fin d'études et stage.",
-  },
-  "/chef-series": {
-    title: "Chef Series - Nabil Chabab",
-    description:
-      "Short lessons about building web and mobile apps, told from the kitchen.",
-  },
 };
 
 /** Title and description of a page, or null for the home page and unknown pages. */
