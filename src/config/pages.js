@@ -3,9 +3,9 @@ export const BASE_URL = "https://nabilchabab.tech";
 
 export const PAGES = {
   "/training": {
-    title: "Cours de développement web en ligne, 1 à 1 - Nabil Chabab",
+    title: "Online web development classes, 1 to 1 - Nabil Chabab",
     description:
-      "Cours en ligne individuels pour étudiants OFPPT ISTA, ENSA, EMSI, CMC et EST : bases, projets, EFM, projet de fin d'études et stage.",
+      "1-to-1 online classes for students at OFPPT ISTA, ENSA, EMSI, CMC and EST: the basics, real projects, EFM exams, final project and internship.",
   },
   "/chef-series": {
     title: "Chef Series - Nabil Chabab",

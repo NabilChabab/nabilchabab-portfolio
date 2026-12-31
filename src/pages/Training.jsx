@@ -3,7 +3,7 @@ import { ScrollAnimation } from "@/components/ScrollAnimation";
 import TrainingForm from "@/components/TrainingForm";
 import Workshop from "@/components/Workshop";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
-import { schools, training } from "@/config/training";
+import { schools, training as t } from "@/config/training";
 import { isWorkshopOpen, workshop } from "@/config/workshop";
 import { whatsappLink } from "@/utils/helpers";
 import { scrollToSection } from "@/utils/scroll";
@@ -12,8 +12,6 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 
 const Training = () => {
-  const [lang, setLang] = useState("fr");
-  const t = training[lang];
   const { hash } = useLocation();
   const [workshopOpen] = useState(isWorkshopOpen);
 
@@ -48,31 +46,18 @@ const Training = () => {
   );
 
   return (
-    <div lang={lang}>
+    <div>
       <header className="mx-auto flex max-w-4xl flex-col items-center px-4 pt-24 text-center sm:px-6">
-        <div role="group" aria-label="Language" className="flex gap-1">
-          {["fr", "en"].map((code) => (
-            <button
-              key={code}
-              type="button"
-              onClick={() => setLang(code)}
-              aria-pressed={lang === code}
-              className={`min-h-11 rounded-full px-4 text-sm font-semibold ${lang === code ? "bg-ghost text-fg" : "text-muted hover:text-fg"}`}
-            >
-              {code === "fr" ? "Français" : "English"}
-            </button>
-          ))}
-        </div>
         {workshopOpen && (
           <button
             type="button"
             onClick={() => scrollToSection("workshop")}
-            className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-hairline-strongest px-5 py-2 text-sm font-semibold text-fg hover:bg-ghost"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-hairline-strongest px-5 py-2 text-sm font-semibold text-fg hover:bg-ghost"
           >
             <span>
-              <span className="text-accent">{workshop[lang].badge}</span>
-              {" : "}
-              {workshop[lang].whenShort}
+              <span className="text-accent">{workshop.badge}</span>
+              {": "}
+              {workshop.whenShort}
             </span>
             <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" />
           </button>
@@ -120,7 +105,7 @@ const Training = () => {
         </div>
       </header>
 
-      {workshopOpen && <Workshop t={workshop[lang]} />}
+      {workshopOpen && <Workshop t={workshop} />}
 
       <section className="section">
         <ScrollAnimation as="h2" className="section-title text-center">
