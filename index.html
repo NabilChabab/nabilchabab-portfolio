@@ -10,6 +10,21 @@
             document.documentElement.setAttribute("data-theme", t);
             document.documentElement.style.colorScheme = t;
           }
+          // Splash screen: each time the home page is loaded
+          if (
+            location.pathname === "/" &&
+            !location.hash &&
+            !document.hidden &&
+            matchMedia("(prefers-reduced-motion: no-preference)").matches
+          ) {
+            document.documentElement.dataset.splash = "wait";
+            // Asked for before the app, which plays it in components/Splash.jsx
+            window.splashTurn = fetch("/splash/turn.mp4", { priority: "high" }).then(function (r) {
+              if (!r.ok) throw new Error("No splash video");
+              return r.blob();
+            });
+            window.splashTurn.catch(function () {});
+          }
         } catch (e) {}
       })();
     </script>

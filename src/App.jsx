@@ -3,6 +3,7 @@ import { ThemeProvider, useTheme } from "@/context/ThemeContext";
 import { useSEO } from "@/hooks/useSEO";
 import Landing from "@/pages/Landing";
 import NotFound from "@/pages/NotFound";
+import { splashEnd } from "@/utils/splash";
 import { lazy, Suspense, useEffect } from "react";
 import {
   BrowserRouter,
@@ -13,7 +14,9 @@ import {
 } from "react-router-dom";
 
 // Loaded only when needed, so the first screen appears sooner
-const Background3D = lazy(() => import("@/components/Background3D"));
+const Background3D = lazy(() =>
+  splashEnd.then(() => import("@/components/Background3D")),
+);
 const ProjectDetail = lazy(() => import("@/pages/ProjectDetail"));
 const Series = lazy(() => import("@/pages/Series"));
 const SeriesPost = lazy(() => import("@/pages/SeriesPost"));

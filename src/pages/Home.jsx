@@ -1,8 +1,10 @@
 import cvPdf from "@/assets/files/cv_pdf/Nabil_Chabab_CV.pdf";
 import chef from "@/assets/chef.webp";
+import Splash from "@/components/Splash";
 import Ticket from "@/components/Ticket";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { CONTACT_INFO } from "@/config/contact";
+import { MENU } from "@/config/menu";
 import { scrollToSection } from "@/utils/scroll";
 import { ArrowDown, FileDown, Github, Linkedin } from "lucide-react";
 
@@ -18,8 +20,9 @@ const socials = [
 
 const Home = () => (
   <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pt-24 sm:px-6 lg:min-h-screen lg:grid-cols-[1.1fr_1fr] lg:gap-6 lg:px-8 lg:pt-16">
+    <Splash />
     <div className="hero-enter">
-      <h1 className="font-display whitespace-nowrap text-[min(18vw,8.5rem)] text-fg lg:text-[clamp(4.5rem,11vw,10rem)]">
+      <h1 className="hero-name font-display whitespace-nowrap text-[min(18vw,8.5rem)] text-fg lg:text-[clamp(4.5rem,11vw,10rem)]">
         Nabil <br className="hidden lg:inline" />
         Chabab
       </h1>
@@ -77,12 +80,7 @@ const Home = () => (
         decoding="async"
         className="hero-chef"
       />
-      <Ticket
-        className="hero-ticket"
-        title="TODAY'S MENU"
-        lines={["1x web platform", "1x mobile app", "1x clean API"]}
-        note="Served hot"
-      />
+      <Ticket className="hero-ticket" {...MENU} />
     </div>
   </div>
 );

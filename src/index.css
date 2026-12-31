@@ -270,6 +270,7 @@ body {
 }
 
 .light-rays-container {
+  animation: appear 0.8s ease-out;
   position: fixed;
   inset: 0;
   width: 100%;
@@ -418,6 +419,15 @@ body {
   .hero-stage {
     @apply relative mx-auto w-full max-w-[560px];
   }
+  /* Beside the crossed arms where there is room for it */
+  :root {
+    --ticket-left: 0;
+  }
+  @media (min-width: 1024px) {
+    :root {
+      --ticket-left: -8%;
+    }
+  }
   .hero-stage::before {
     content: "";
     position: absolute;
@@ -434,7 +444,7 @@ body {
   }
   .hero-ticket {
     position: absolute;
-    left: 0;
+    left: var(--ticket-left);
     bottom: 7%;
     transform: rotate(-5deg);
   }
@@ -521,6 +531,210 @@ body {
     translate: var(--hero-from, 0 48px);
   }
 }
+/* Splash screen, components/Splash.jsx. It ends exactly on top of the hero. */
+html[data-splash="wait"],
+html[data-splash="wait"] body {
+  background: #000;
+}
+html[data-splash] .hero-enter {
+  animation: none;
+}
+html:is([data-splash="wait"], [data-splash="play"], [data-splash="leave"])
+  :is(.hero-name, .hero-stage) {
+  visibility: hidden;
+}
+html[data-splash="leave"] .hero-enter:not(.hero-stage) > :not(.hero-name) {
+  animation: hero-enter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  color: #fff;
+}
+.splash-room {
+  position: absolute;
+  inset: 0;
+  background: #000;
+}
+.splash-room::before,
+.splash-room::after {
+  content: "";
+  position: absolute;
+  opacity: 0;
+}
+/* Light from above, and where it touches the floor */
+.splash-room::before {
+  inset: 0;
+  background: conic-gradient(
+    from 162deg at 50% -12%,
+    transparent,
+    rgba(255, 255, 255, 0.34) 11deg 25deg,
+    transparent 36deg
+  );
+  mask-image: linear-gradient(#000, transparent 95%);
+}
+.splash-room::after {
+  left: 50%;
+  bottom: 1%;
+  width: min(70vh, 90vw);
+  height: 12vh;
+  translate: -50% 0;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+}
+.splash-word,
+.splash-stage {
+  position: absolute;
+  transform: var(--from);
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.splash-word {
+  white-space: nowrap;
+}
+.splash-word > span {
+  display: block;
+  opacity: 0;
+}
+.splash-stage {
+  aspect-ratio: 1 / 0.8358;
+}
+/* The whole body. The hero stops at the waist, so leaving cuts the rest. */
+.splash-body {
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 1 / 1.49;
+  clip-path: inset(0 0 0 0);
+}
+.splash-arch {
+  position: absolute;
+  inset: 7.85% 4% 0;
+  border-radius: 999px 999px 0 0;
+  background: #ff6a3d;
+  transform: translateY(101%);
+}
+.splash-video {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+/* The video, then the sharper image of the hero, which it ends on */
+.splash-turn,
+.splash-chef {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+.splash-turn {
+  left: 14.18%;
+  top: 0.9%;
+  width: 72.06%;
+}
+.splash-chef {
+  left: 9%;
+  top: 0;
+  width: 82%;
+  opacity: 0;
+}
+.splash-ticket {
+  position: absolute;
+  left: var(--ticket-left);
+  bottom: 7%;
+  transform: rotate(-5deg);
+  clip-path: inset(0 0 100% 0);
+}
+
+.splash:not([data-phase="wait"]) .splash-arch {
+  animation: splash-rise 0.6s 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.splash-word > span {
+  animation: splash-word 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+/* Out from behind the avatar: upwards on a phone, to each side on a computer */
+.splash-word {
+  --word-from: translateY(70%);
+}
+@media (min-width: 1024px) {
+  .splash-word {
+    --word-from: translateX(45%);
+  }
+  .splash-word + .splash-word {
+    --word-from: translateX(-45%);
+  }
+}
+/* Printed line by line */
+.splash:not([data-phase="wait"]) .splash-ticket {
+  animation: splash-print 0.4s 1.65s steps(7) forwards;
+}
+.splash:not([data-phase="wait"]) .splash-room::before,
+.splash:not([data-phase="wait"]) .splash-room::after {
+  animation: appear 0.3s ease-out forwards;
+}
+@keyframes splash-rise {
+  to {
+    transform: none;
+  }
+}
+@keyframes splash-word {
+  from {
+    opacity: 0;
+    transform: var(--word-from);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes splash-print {
+  to {
+    clip-path: inset(0);
+  }
+}
+.splash[data-phase="leave"] :is(.splash-word, .splash-stage) {
+  transform: none;
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.15, 1);
+}
+.splash[data-phase="leave"] .splash-word {
+  color: var(--fg);
+  transition:
+    transform 0.7s cubic-bezier(0.65, 0, 0.15, 1),
+    color 0.4s 0.2s;
+}
+.splash[data-phase="leave"] .splash-chef {
+  opacity: 1;
+  transition: opacity 0.35s ease-out;
+}
+/* Its font came too late for the splash */
+html[data-splash="leave"][data-splash-name="late"] .hero-name {
+  visibility: visible;
+  animation: hero-enter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.splash[data-phase="leave"] .splash-body {
+  clip-path: inset(0 0 43.9% 0);
+  transition: clip-path 0.7s cubic-bezier(0.65, 0, 0.15, 1);
+}
+.splash[data-phase="leave"] .splash-room {
+  opacity: 0;
+  transition: opacity 0.45s 0.15s ease-out;
+}
+/* Under the menus, which fade in over it */
+.splash[data-phase="leave"] {
+  z-index: 30;
+}
+html[data-splash="leave"] :is(.site-bar, .bottom-nav) {
+  animation: appear 0.45s 0.15s ease-out backwards;
+}
+.splash[data-phase="skip"] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
 .page-loading {
   display: grid;
   min-height: 100vh;
@@ -544,6 +758,9 @@ body {
   }
 }
 @keyframes appear {
+  from {
+    opacity: 0;
+  }
   to {
     opacity: 1;
   }
