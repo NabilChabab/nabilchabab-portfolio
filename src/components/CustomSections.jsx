@@ -1,5 +1,6 @@
 import CustomForm from "@/components/CustomForm";
 import { ScrollAnimation } from "@/components/ScrollAnimation";
+import Testimonials from "@/components/Testimonials";
 import { useContent } from "@/utils/content";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -69,32 +70,6 @@ const Gallery = ({ ids, images }) => {
   );
 };
 
-export const Testimonial = ({ item, images }) => (
-  <figure className="flex h-full flex-col rounded-2xl border border-hairline bg-panel p-6 sm:p-7">
-    <blockquote className="grow whitespace-pre-line text-lg leading-relaxed text-fg">
-      “{item.text}”
-    </blockquote>
-    <figcaption className="mt-6 flex items-center gap-3">
-      {images[item.photo] && (
-        <img
-          src={`/media/${item.photo}`}
-          alt=""
-          width={48}
-          height={48}
-          loading="lazy"
-          className="h-12 w-12 shrink-0 rounded-full object-cover"
-        />
-      )}
-      <span className="min-w-0">
-        <span className="block font-semibold text-fg">{item.name}</span>
-        {item.role && (
-          <span className="block text-sm text-muted">{item.role}</span>
-        )}
-      </span>
-    </figcaption>
-  </figure>
-);
-
 /**
  * One section made in the dashboard, which also uses it for the preview.
  * compact: inside a project page, which has its own margins and smaller titles.
@@ -155,13 +130,7 @@ export const SectionView = ({ section, content, compact, preview }) => {
       </div>
       {type === "images" && <Gallery ids={images} images={library} />}
       {type === "testimonials" && (
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {testimonials.map((item, index) => (
-            <ScrollAnimation key={item.id} delay={(index % 3) * 100}>
-              <Testimonial item={item} images={library} />
-            </ScrollAnimation>
-          ))}
-        </div>
+        <Testimonials items={testimonials} images={library} />
       )}
     </section>
   );

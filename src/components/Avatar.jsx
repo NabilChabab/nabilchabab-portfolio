@@ -27,14 +27,29 @@ const color = (name) => {
   return COLORS[sum % COLORS.length];
 };
 
+const SIZES = {
+  small: "h-10 w-10 text-sm",
+  big: "h-12 w-12 text-base",
+  huge: "h-14 w-14 text-lg",
+};
+
 /** A round picture made from a name, or the photo when there is one. */
-const Avatar = ({ name, photo, size = "" }) => (
+const Avatar = ({ name, photo, size = "small" }) => (
   <span
     aria-hidden="true"
-    className={`admin-avatar ${size}`}
+    className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-bold text-white ${SIZES[size]}`}
     style={{ backgroundColor: color(name) }}
   >
-    {photo ? <img src={`/media/${photo}`} alt="" /> : initials(name)}
+    {photo ? (
+      <img
+        src={`/media/${photo}`}
+        alt=""
+        loading="lazy"
+        className="h-full w-full object-cover"
+      />
+    ) : (
+      initials(name)
+    )}
   </span>
 );
 

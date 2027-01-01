@@ -1,4 +1,4 @@
-import Avatar from "@/admin/Avatar";
+import Avatar from "@/components/Avatar";
 import { useAdmin } from "@/admin/context";
 import { formatAgo, monthKey, monthName } from "@/admin/helpers";
 import { Chip } from "@/admin/Status";

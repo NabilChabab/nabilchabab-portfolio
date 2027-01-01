@@ -1,5 +1,5 @@
 import { api } from "@/admin/api";
-import Avatar from "@/admin/Avatar";
+import Avatar from "@/components/Avatar";
 import { useAdmin } from "@/admin/context";
 import {
   contactLink,
@@ -183,7 +183,7 @@ const PeopleCards = ({ people, type, onOpen }) => (
           onClick={() => onOpen(person.id)}
           className="admin-open flex w-full items-center gap-3 text-left"
         >
-          <Avatar name={person.name} size="admin-avatar-big" />
+          <Avatar name={person.name} size="big" />
           <span className="min-w-0">
             <Name person={person} />
             <span className="block truncate text-sm text-muted">
@@ -301,7 +301,7 @@ const PersonEditor = ({ person, type, onClose }) => {
       title={person?.name ?? "New person"}
       header={
         <div className="flex min-w-0 items-center gap-4">
-          <Avatar name={draft.name || "?"} size="admin-avatar-huge" />
+          <Avatar name={draft.name || "?"} size="huge" />
           <div className="min-w-0">
             <h2 className="truncate text-xl font-semibold text-fg">
               {draft.name || "New person"}

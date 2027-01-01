@@ -1,4 +1,4 @@
-import Avatar from "@/admin/Avatar";
+import Avatar from "@/components/Avatar";
 import { useAdmin } from "@/admin/context";
 import { ImagePicker } from "@/admin/Images";
 import {
@@ -11,7 +11,7 @@ import {
   PageHeader,
   ToolButton,
 } from "@/admin/ui";
-import { Testimonial } from "@/components/CustomSections";
+import { Testimonial } from "@/components/Testimonials";
 import { BASE_URL } from "@/config/pages";
 import { Copy } from "lucide-react";
 import { useState } from "react";
@@ -36,6 +36,14 @@ const TestimonialEditor = ({ item, onClose }) => {
           : save("POST", "items", body)
       }
       onDelete={item.id && (() => save("DELETE", `items/${item.id}`))}
+      preview={
+        draft.text &&
+        draft.name && (
+          <div className="mt-6">
+            <Testimonial item={draft} images={images} />
+          </div>
+        )
+      }
     >
       <div className="grid gap-5">
         <Field label="Their words" hint="Exactly what they wrote.">
@@ -83,9 +91,6 @@ const TestimonialEditor = ({ item, onClose }) => {
             onChange={setPublished}
           />
         </div>
-        {draft.text && draft.name && (
-          <Testimonial item={draft} images={images} />
-        )}
       </div>
     </Editor>
   );
