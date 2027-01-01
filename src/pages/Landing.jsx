@@ -1,4 +1,5 @@
 import CustomSections from "@/components/CustomSections";
+import WorkshopRecap from "@/components/WorkshopRecap";
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
 import Experience from "@/pages/Experience";
@@ -18,7 +19,8 @@ const sections = [
   { id: "experience", Component: Experience },
   { id: "skills", Component: Skills },
   { id: "about", Component: About, after: "home-teaching" },
-  { id: "teaching", Component: TrainingTeaser, after: "home-contact" },
+  { id: "teaching", Component: TrainingTeaser },
+  { id: "workshop", Component: WorkshopRecap, after: "home-contact" },
   { id: "contact", Component: Contact },
 ];
 

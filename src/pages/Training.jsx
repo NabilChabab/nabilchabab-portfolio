@@ -2,7 +2,10 @@ import profileImg from "@/assets/me-512.webp";
 import CustomSections from "@/components/CustomSections";
 import { ScrollAnimation } from "@/components/ScrollAnimation";
 import TrainingForm from "@/components/TrainingForm";
+import Testimonials from "@/components/Testimonials";
 import Workshop from "@/components/Workshop";
+import WorkshopRecap from "@/components/WorkshopRecap";
+import { useContent } from "@/utils/content";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { schools, training as t } from "@/config/training";
 import { isWorkshopOpen, workshop } from "@/config/workshop";
@@ -15,6 +18,7 @@ import { useLocation } from "react-router-dom";
 const Training = () => {
   const { hash } = useLocation();
   const [workshopOpen] = useState(isWorkshopOpen);
+  const content = useContent();
 
   // Shared links such as /training#workshop open at the right place
   useEffect(() => {
@@ -153,6 +157,19 @@ const Training = () => {
           ))}
         </ul>
       </section>
+
+      {!workshopOpen && (
+        <section id="workshop" aria-label="Last workshop">
+          <WorkshopRecap>
+            {content?.testimonials.length > 0 && (
+              <Testimonials
+                items={content.testimonials}
+                images={content.images}
+              />
+            )}
+          </WorkshopRecap>
+        </section>
+      )}
 
       <CustomSections place="training" />
 

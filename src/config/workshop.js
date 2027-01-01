@@ -1,3 +1,5 @@
+import recapImage from "@/assets/training/workshop-2027-01.webp";
+
 /**
  * The free online workshop, shown on /training until `end`.
  * For a new one: change `end`, `when` and the topics.
@@ -33,3 +35,18 @@ export const workshop = {
 };
 
 export const isWorkshopOpen = () => Date.now() < Date.parse(workshop.end);
+
+/** The last workshop, shown when no workshop is open. */
+export const lastWorkshop = {
+  image: recapImage,
+  width: 1552,
+  height: 904,
+  alt: "My Google Meet screen during the workshop, with the students' names and photos blurred",
+  badge: "Last workshop",
+  title: "Your future in IT in 2027",
+  when: "January 1, 2027, online",
+  text: "About 18 students joined me to talk about AI, IT jobs and the skills to build, and to ask their questions.",
+  caption: "The real session. Names and photos are blurred.",
+  next: "Join the next one",
+  nextText: "Hi Nabil, I want to join the next workshop.",
+};
