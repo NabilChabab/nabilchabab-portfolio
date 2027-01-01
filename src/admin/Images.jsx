@@ -138,7 +138,7 @@ const Images = () => {
     <>
       <PageHeader
         title="Images"
-        lead="Screens, photos and pictures for your sections and testimonials. They are made lighter for you."
+        lead="Screens, photos and pictures for your sections and reviews. They are made lighter for you."
       >
         <UploadButton multiple />
       </PageHeader>

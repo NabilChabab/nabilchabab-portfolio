@@ -1,20 +1,35 @@
 import { errorText } from "@/admin/api";
 import { useAdmin } from "@/admin/context";
+import { Chip } from "@/admin/Status";
 import { ArrowDown, ArrowUp, Plus, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 
 export const PageHeader = ({ title, lead, children }) => (
-  <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
-    <div>
-      <h1 className="font-display text-4xl text-fg sm:text-5xl">{title}</h1>
-      {lead && <p className="mt-2 max-w-xl text-muted">{lead}</p>}
+  <header className="mb-5 sm:mb-6">
+    <div className="flex items-center justify-between gap-3">
+      <h1 className="font-display text-4xl text-fg max-[359px]:text-3xl sm:text-5xl">
+        {title}
+      </h1>
+      <div className="flex gap-2">{children}</div>
     </div>
-    <div className="flex flex-wrap gap-2">{children}</div>
+    {lead && <p className="mt-2 max-w-xl text-muted">{lead}</p>}
   </header>
 );
 
+/** A second button of a page. Only its icon on a phone. */
+export const ToolButton = ({ icon: Icon, children, ...props }) => (
+  <button
+    type="button"
+    className="btn btn-ghost justify-center max-sm:w-11 max-sm:px-0"
+    {...props}
+  >
+    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+    <span className="max-sm:sr-only">{children}</span>
+  </button>
+);
+
 export const AddButton = ({ children, ...props }) => (
-  <button type="button" className="btn btn-primary" {...props}>
+  <button type="button" className="btn btn-primary max-[359px]:px-3" {...props}>
     <Plus className="h-4 w-4" aria-hidden="true" />
     {children}
   </button>
@@ -69,7 +84,7 @@ const DeleteButton = ({ onDelete, disabled }) => {
 /**
  * A window to edit something. onSave and onDelete resolve to { ok, error };
  * the window closes itself when they work. preview can have its own form, so it
- * stays outside of the one that saves.
+ * stays outside of the one that saves. header replaces the title.
  */
 export const Editor = ({
   title,
@@ -78,6 +93,7 @@ export const Editor = ({
   onDelete,
   saveLabel = "Save",
   wide,
+  header,
   preview,
   children,
 }) => {
@@ -117,7 +133,9 @@ export const Editor = ({
     >
       <div className="flex max-h-[inherit] flex-col">
         <div className="flex items-center justify-between gap-4 border-b border-hairline px-5 py-3 sm:px-7">
-          <h2 className="truncate text-xl font-semibold text-fg">{title}</h2>
+          {header ?? (
+            <h2 className="truncate text-xl font-semibold text-fg">{title}</h2>
+          )}
           <button
             type="button"
             onClick={close}
@@ -137,14 +155,16 @@ export const Editor = ({
             onChange={() => (changed.current = true)}
             onClick={(e) => {
               // Images and questions are added with buttons
-              if (e.target.closest("button")) changed.current = true;
+              if (e.target.closest("button:not([data-safe])")) {
+                changed.current = true;
+              }
             }}
           >
             {children}
           </form>
           {preview}
         </div>
-        <div className="flex flex-wrap items-center gap-3 border-t border-hairline px-5 py-3 sm:px-7">
+        <div className="admin-dialog-end">
           <button
             type="submit"
             form={formId}
@@ -166,9 +186,7 @@ export const Editor = ({
 };
 
 export const Published = ({ on }) => (
-  <span className={`admin-state ${on ? "admin-state-on" : ""}`}>
-    {on ? "On the site" : "Hidden"}
-  </span>
+  <Chip tone={on ? "green" : "gray"}>{on ? "On the site" : "Hidden"}</Chip>
 );
 
 /** A list of things on the site, with arrows to change their order. */
@@ -187,14 +205,15 @@ export const ItemList = ({ items, onOpen, describe }) => {
   return (
     <ul className="admin-list">
       {items.map((item, index) => {
-        const { title, detail, isNew } = describe(item);
+        const { title, detail, isNew, avatar } = describe(item);
         return (
-          <li key={item.id} className="flex items-center gap-2 pr-2 sm:pr-4">
+          <li key={item.id} className="flex items-center pr-2 sm:pr-4">
             <button
               type="button"
               onClick={() => onOpen(item)}
               className="admin-row"
             >
+              {avatar}
               <span className="min-w-0 grow">
                 <span className="flex items-center gap-2 font-semibold text-fg">
                   <span className="truncate">{title}</span>

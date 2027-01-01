@@ -14,6 +14,22 @@ export const PEOPLE = {
   },
 };
 
+/** The color of each status in the dashboard. */
+export const TONES = {
+  Registered: "blue",
+  Came: "green",
+  "Did not come": "red",
+  New: "blue",
+  "Waiting list": "amber",
+  Active: "green",
+  Finished: "violet",
+  Stopped: "gray",
+  "Call booked": "amber",
+  "Quote sent": "violet",
+  Won: "green",
+  Lost: "gray",
+};
+
 /** The same person, however the number or the address is written. */
 export const contactKey = (contact) => {
   const text = contact.trim().toLowerCase();

@@ -1,3 +1,4 @@
+import Avatar from "@/admin/Avatar";
 import { useAdmin } from "@/admin/context";
 import { ImagePicker } from "@/admin/Images";
 import {
@@ -8,6 +9,7 @@ import {
   Field,
   ItemList,
   PageHeader,
+  ToolButton,
 } from "@/admin/ui";
 import { Testimonial } from "@/components/CustomSections";
 import { BASE_URL } from "@/config/pages";
@@ -101,29 +103,29 @@ const Testimonials = () => {
   return (
     <>
       <PageHeader
-        title="Testimonials"
+        title="Reviews"
         lead="Send your review link to students and clients. Their words wait here, hidden, until you show them on the site."
       >
-        <button type="button" className="btn btn-ghost" onClick={copyLink}>
-          <Copy className="h-4 w-4" aria-hidden="true" />
+        <ToolButton icon={Copy} onClick={copyLink}>
           Copy the review link
-        </button>
+        </ToolButton>
         <AddButton onClick={() => setOpen({})}>Add</AddButton>
       </PageHeader>
       {items.length ? (
         <ItemList
           items={items}
           onOpen={setOpen}
-          describe={({ data: { name, text, isNew } }) => ({
+          describe={({ data: { name, text, photo, isNew } }) => ({
             title: name,
             detail: text,
             isNew,
+            avatar: <Avatar name={name} photo={photo} />,
           })}
         />
       ) : (
         <Empty>
-          No testimonials yet. Copy your review link and send it to your
-          students and clients: two sentences are enough.
+          No reviews yet. Copy your review link and send it to your students and
+          clients: two sentences are enough.
         </Empty>
       )}
       {open && <TestimonialEditor item={open} onClose={() => setOpen(null)} />}

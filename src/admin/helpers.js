@@ -9,6 +9,19 @@ export const contactLink = (contact) => {
   return `https://wa.me/${digits}`;
 };
 
+/** 0612345678 -> 06 12 34 56 78. Everything else stays as it is. */
+export const formatContact = (contact) =>
+  /^0\d{9}$/.test(contact) ? contact.match(/\d\d/g).join(" ") : contact;
+
+/** "today", "yesterday", "5 days ago", then the date. */
+export const formatAgo = (time) => {
+  const day = (date) => new Date(date).setHours(0, 0, 0, 0);
+  const days = Math.round((day(Date.now()) - day(time)) / 86400000);
+  if (days <= 0) return "today";
+  if (days === 1) return "yesterday";
+  return days < 30 ? `${days} days ago` : formatDate(time);
+};
+
 export const formatDate = (time) =>
   new Date(time).toLocaleDateString("en-GB", {
     day: "numeric",

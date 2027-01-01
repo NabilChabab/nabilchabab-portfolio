@@ -1,7 +1,9 @@
+import Avatar from "@/admin/Avatar";
 import { useAdmin } from "@/admin/context";
-import { formatDate, monthKey, monthName } from "@/admin/helpers";
+import { formatAgo, monthKey, monthName } from "@/admin/helpers";
+import { Chip } from "@/admin/Status";
 import { Empty, PageHeader } from "@/admin/ui";
-import { PEOPLE } from "@/config/people";
+import { PEOPLE, TONES } from "@/config/people";
 import { Link } from "react-router-dom";
 
 const Overview = () => {
@@ -17,59 +19,73 @@ const Overview = () => {
   ).length;
   const unread = count((p) => !p.seen);
 
-  const facts = [
-    [unread, "to read", "/admin/people?show=new"],
-    [
-      count((p) => p.type === "workshop"),
-      "from the workshop",
-      "/admin/people?type=workshop",
+  const waiting = [
+    unread > 0 && [
+      unread === 1 ? "1 person to answer" : `${unread} people to answer`,
+      "/admin/people?show=new",
     ],
-    [active.length, "active students", "/admin/people?type=student"],
-    [
-      count((p) => p.type === "client" && !["Won", "Lost"].includes(p.status)),
-      "open client requests",
-      "/admin/people?type=client",
+    reviews > 0 && [
+      reviews === 1 ? "1 new review" : `${reviews} new reviews`,
+      "/admin/testimonials",
     ],
-  ];
+    active.length > paid && [
+      `${monthName(monthKey())}: ${active.length - paid} of ${active.length} active students did not pay`,
+      "/admin/people?type=student&status=Active",
+    ],
+  ].filter(Boolean);
 
   return (
     <>
       <PageHeader
         title="Hello Chef"
         lead={
-          unread
-            ? "Someone is waiting for your answer."
-            : "Nobody is waiting for your answer."
+          waiting.length ? "This needs you:" : "Nothing is waiting for you."
         }
       />
-      <ul className="grid grid-cols-2 border-y border-hairline lg:grid-cols-4">
-        {facts.map(([number, label, link]) => (
-          <li key={label}>
-            <Link to={link} className="block px-2 py-5 hover:bg-surface-3">
-              <span className="font-display block text-5xl text-fg">
-                {number}
-              </span>
-              <span className="text-muted">{label}</span>
-            </Link>
-          </li>
+      {waiting.length > 0 && (
+        <ul className="-mt-2 mb-8 flex flex-wrap gap-2">
+          {waiting.map(([text, link]) => (
+            <li key={link}>
+              <Link to={link} className="btn btn-ghost">
+                {text}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <div className="grid gap-4 md:grid-cols-3">
+        {Object.entries(PEOPLE).map(([type, { label, statuses }]) => (
+          <section key={type} className="admin-card">
+            <h2 className="text-muted-soft">
+              <Link to={`/admin/people?type=${type}`} className="admin-open">
+                {label}
+              </Link>
+            </h2>
+            <p className="font-display mt-1 text-6xl text-fg">
+              {count((p) => p.type === type)}
+            </p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {statuses.map((status) => {
+                const number = count(
+                  (p) => p.type === type && p.status === status,
+                );
+                return (
+                  <li key={status}>
+                    <Link
+                      to={`/admin/people?${new URLSearchParams({ type, status })}`}
+                      className="chip-status chip-button"
+                      data-tone={number ? TONES[status] : "off"}
+                    >
+                      {status} {number}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
         ))}
-      </ul>
-      <ul className="mt-6 space-y-2 text-fg">
-        {active.length > 0 && (
-          <li>
-            {monthName(monthKey())}: {paid} of {active.length} active students
-            paid.
-          </li>
-        )}
-        {reviews > 0 && (
-          <li>
-            <Link to="/admin/testimonials" className="underline">
-              {reviews === 1 ? "1 new review" : `${reviews} new reviews`}
-            </Link>{" "}
-            to read.
-          </li>
-        )}
-      </ul>
+      </div>
 
       <h2 className="mb-4 mt-10 text-xl font-semibold text-fg">Last people</h2>
       {people.length ? (
@@ -80,17 +96,16 @@ const Overview = () => {
                 to={`/admin/people?open=${person.id}`}
                 className="admin-row"
               >
+                <Avatar name={person.name} />
                 <span className="min-w-0 grow">
                   <span className="block truncate font-semibold text-fg">
                     {person.name}
                   </span>
                   <span className="block truncate text-sm text-muted">
-                    {PEOPLE[person.type].label}, {person.status}
+                    {PEOPLE[person.type].label}, {formatAgo(person.created_at)}
                   </span>
                 </span>
-                <span className="shrink-0 text-sm text-muted">
-                  {formatDate(person.created_at)}
-                </span>
+                <Chip tone={TONES[person.status]}>{person.status}</Chip>
               </Link>
             </li>
           ))}
