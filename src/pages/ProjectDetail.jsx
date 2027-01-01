@@ -1,3 +1,4 @@
+import CustomSections from "@/components/CustomSections";
 import { ScrollAnimation } from "@/components/ScrollAnimation";
 import ProjectLinks from "@/components/ProjectLinks";
 import { findProject, projects } from "@/config/projects";
@@ -125,6 +126,8 @@ const ProjectDetail = () => {
           )}
         </section>
       )}
+
+      <CustomSections place={`project:${project.slug}`} compact />
 
       <Link
         to={`/projects/${next.slug}`}

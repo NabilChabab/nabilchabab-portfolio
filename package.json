@@ -8,6 +8,7 @@
     "build": "vite build",
     "build:gh": "VITE_BASE_PATH=/nabilchabab-portfolio/ vite build",
     "preview": "vite preview",
+    "dashboard": "vite build && node scripts/dashboard.mjs",
     "lint": "eslint src --report-unused-disable-directives --max-warnings 0",
     "format": "prettier --write src",
     "format:check": "prettier --check src"

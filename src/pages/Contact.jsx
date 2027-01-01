@@ -1,4 +1,4 @@
-import { CONTACT_INFO } from "@/config/contact";
+import { CONTACT_INFO, PRIVACY } from "@/config/contact";
 import { ScrollAnimation } from "@/components/ScrollAnimation";
 import HoneypotField from "@/components/HoneypotField";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
@@ -292,6 +292,7 @@ const Contact = () => {
                 <Send className="w-4 h-4" />
                 {submitStatus === "sending" ? "Sending..." : "Send Message"}
               </button>
+              <p className="text-sm text-muted">{PRIVACY}</p>
             </form>
           </div>
         </ScrollAnimation>

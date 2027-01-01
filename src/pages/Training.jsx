@@ -1,4 +1,5 @@
 import profileImg from "@/assets/me-512.webp";
+import CustomSections from "@/components/CustomSections";
 import { ScrollAnimation } from "@/components/ScrollAnimation";
 import TrainingForm from "@/components/TrainingForm";
 import Workshop from "@/components/Workshop";
@@ -152,6 +153,8 @@ const Training = () => {
           ))}
         </ul>
       </section>
+
+      <CustomSections place="training" />
 
       <section id="reserve" className="section">
         <div className="mx-auto max-w-3xl">

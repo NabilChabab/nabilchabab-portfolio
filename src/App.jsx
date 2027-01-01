@@ -17,6 +17,8 @@ import {
 const Background3D = lazy(() =>
   splashEnd.then(() => import("@/components/Background3D")),
 );
+const Admin = lazy(() => import("@/admin/Admin"));
+const FormPage = lazy(() => import("@/pages/FormPage"));
 const ProjectDetail = lazy(() => import("@/pages/ProjectDetail"));
 const Series = lazy(() => import("@/pages/Series"));
 const SeriesPost = lazy(() => import("@/pages/SeriesPost"));
@@ -60,6 +62,7 @@ function AppLayout() {
                 <Route path="/training" element={<Training />} />
                 <Route path="/chef-series" element={<Series />} />
                 <Route path="/chef-series/:slug" element={<SeriesPost />} />
+                <Route path="/f/:slug" element={<FormPage />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
@@ -77,7 +80,19 @@ function App() {
   return (
     <BrowserRouter basename={basename}>
       <ThemeProvider>
-        <AppLayout />
+        <Routes>
+          <Route
+            path="/admin/*"
+            element={
+              <ErrorBoundary>
+                <Suspense fallback={<Loading />}>
+                  <Admin />
+                </Suspense>
+              </ErrorBoundary>
+            }
+          />
+          <Route path="*" element={<AppLayout />} />
+        </Routes>
       </ThemeProvider>
     </BrowserRouter>
   );

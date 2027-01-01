@@ -66,6 +66,16 @@ The forms need `SMTP_USER` (text) and `SMTP_PASS` (secret, a Google app
 password) in **Settings > Variables and secrets**, for Production and Preview.
 Deploy again after changing them.
 
+### Dashboard (`/admin`)
+
+Manages people (workshop, students, clients), testimonials, sections, forms and
+images. It needs a **D1 database** bound as `DB` in **Settings > Bindings**; the
+tables are created on the first visit. Without it the site and its forms still
+work, by email only. To log in, a code is sent to `CONTACT_TO`.
+
+To try it on your computer: `npm run dashboard`, then open
+http://localhost:8788/admin. The codes and emails are printed in the terminal.
+
 ### Vercel
 
 Production builds use `base: "/"`. Do **not** set `VITE_BASE_PATH` on Vercel.

@@ -1,6 +1,6 @@
 import HoneypotField from "@/components/HoneypotField";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
-import { CONTACT_INFO } from "@/config/contact";
+import { CONTACT_INFO, PRIVACY } from "@/config/contact";
 import { schools } from "@/config/training";
 import { whatsappLink } from "@/utils/helpers";
 import { sendForm } from "@/utils/sendForm";
@@ -120,6 +120,7 @@ const TrainingForm = ({ t }) => {
           <span className="hidden sm:inline">{t.submitWhatsapp}</span>
         </button>
       </div>
+      <p className="text-sm text-muted sm:col-span-2">{PRIVACY}</p>
       <p role="status" className="text-fg sm:col-span-2">
         {messages[status]}
         {(status === "failed" || status === "whatsapp") && (

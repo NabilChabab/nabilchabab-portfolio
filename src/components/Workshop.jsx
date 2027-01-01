@@ -2,6 +2,7 @@ import HoneypotField from "@/components/HoneypotField";
 import { ScrollAnimation } from "@/components/ScrollAnimation";
 import Ticket from "@/components/Ticket";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { PRIVACY } from "@/config/contact";
 import { whatsappLink } from "@/utils/helpers";
 import { sendForm } from "@/utils/sendForm";
 import { CalendarDays, Send } from "lucide-react";
@@ -93,7 +94,9 @@ const Workshop = ({ t }) => {
                 {t.whatsapp}
               </a>
             </div>
-            <p className="text-sm text-muted">{t.whatsappHint}</p>
+            <p className="text-sm text-muted">
+              {t.whatsappHint} {PRIVACY}
+            </p>
             <p role="status" className="text-fg empty:hidden">
               {(status === "sent" || status === "failed") && t[status]}
             </p>
