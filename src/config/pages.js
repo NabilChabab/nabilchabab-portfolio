@@ -13,3 +13,13 @@ export const PAGES = {
       "Short lessons about building web and mobile apps, told from the kitchen.",
   },
 };
+
+/** Used by the browser (useSEO) and by vite.config.js. */
+export const projectPage = ({ name, tagline }) => ({
+  title: `${name} - Nabil Chabab`,
+  description: tagline,
+});
+export const postPage = ({ title, number, teaser }) => ({
+  title: `${title} Chef's Code #${number} - Nabil Chabab`,
+  description: teaser,
+});

@@ -7,7 +7,8 @@ import post3Small from "@/assets/series/post-03-small.webp";
 
 /**
  * Chef's Code posts, first one first. To add a post: put its two images in
- * assets/series, add an entry here and its address in public/sitemap.xml.
+ * assets/series, its share image in public/og (slug.jpg, 1200 x 630), add an
+ * entry here and its address in public/sitemap.xml.
  * In `text`, an empty line starts a new paragraph.
  */
 export const posts = [

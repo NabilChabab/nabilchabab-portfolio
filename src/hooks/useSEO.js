@@ -1,4 +1,4 @@
-import { BASE_URL, PAGES } from "@/config/pages";
+import { BASE_URL, PAGES, postPage, projectPage } from "@/config/pages";
 import { findProject } from "@/config/projects";
 import { findPost } from "@/config/series";
 import { useEffect } from "react";
@@ -14,19 +14,9 @@ const HOME = {
 const findPage = (pathname) => {
   const [, section, slug] = pathname.split("/");
   const project = section === "projects" && findProject(slug);
-  if (project) {
-    return {
-      title: `${project.name} - Nabil Chabab`,
-      description: project.tagline,
-    };
-  }
+  if (project) return projectPage(project);
   const post = section === "chef-series" && findPost(slug);
-  if (post) {
-    return {
-      title: `${post.title} Chef's Code #${post.number} - Nabil Chabab`,
-      description: post.teaser,
-    };
-  }
+  if (post) return postPage(post);
   return PAGES[pathname.replace(/\/$/, "")] ?? null;
 };
 
