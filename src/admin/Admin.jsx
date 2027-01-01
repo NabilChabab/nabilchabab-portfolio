@@ -115,7 +115,10 @@ const Admin = () => {
     if (answer.ok || answer.status === 401) setState("out");
     else notify(errorText(answer.error));
   };
-  const unread = data.people.filter((person) => !person.seen).length;
+  const news = {
+    people: data.people.filter((person) => !person.seen).length,
+    testimonials: data.items.filter((item) => item.data.isNew).length,
+  };
 
   return (
     <AdminContext.Provider value={context}>
@@ -130,8 +133,8 @@ const Admin = () => {
             >
               <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
               <span>{label}</span>
-              {path === "people" && unread > 0 && (
-                <span className="admin-new">{unread}</span>
+              {news[path] > 0 && (
+                <span className="admin-new">{news[path]}</span>
               )}
             </NavLink>
           ))}

@@ -50,6 +50,30 @@ export const database = async (env) => {
 
 export const newId = () => crypto.randomUUID().replaceAll("-", "").slice(0, 20);
 
+const MAX_WAITING = 200;
+
+/**
+ * Saves a review from /review as a hidden testimonial. isNew goes away when I
+ * save it in the dashboard, where I decide if it appears on the site.
+ */
+export const saveReview = async (db, { name, role, text }) => {
+  const { waiting } = await db
+    .prepare(
+      `SELECT COUNT(*) AS waiting FROM items
+       WHERE kind = 'testimonial' AND json_extract(data, '$.isNew') = 1`,
+    )
+    .first();
+  if (waiting >= MAX_WAITING) throw new Error("too many reviews are waiting");
+  const data = { name, role, text, photo: "", consent: true, isNew: true };
+  await db
+    .prepare(
+      `INSERT INTO items (id, kind, data, published, position, updated_at)
+       VALUES (?, 'testimonial', ?, 0, (SELECT COALESCE(MAX(position), 0) + 1 FROM items), ?)`,
+    )
+    .bind(newId(), JSON.stringify(data), Date.now())
+    .run();
+};
+
 /**
  * Saves what someone sent with a form. One person per contact: a second form
  * is added to the same person, who becomes unread again.

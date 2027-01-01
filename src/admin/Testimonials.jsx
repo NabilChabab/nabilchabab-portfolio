@@ -10,6 +10,8 @@ import {
   PageHeader,
 } from "@/admin/ui";
 import { Testimonial } from "@/components/CustomSections";
+import { BASE_URL } from "@/config/pages";
+import { Copy } from "lucide-react";
 import { useState } from "react";
 
 const NEW = { name: "", role: "", text: "", photo: "", consent: false };
@@ -88,30 +90,40 @@ const TestimonialEditor = ({ item, onClose }) => {
 };
 
 const Testimonials = () => {
-  const { data } = useAdmin();
+  const { data, notify } = useAdmin();
   const [open, setOpen] = useState(null);
+  const copyLink = () =>
+    navigator.clipboard.writeText(`${BASE_URL}/review`).then(
+      () => notify("Link copied."),
+      () => notify(`Copy it by hand: ${BASE_URL}/review`),
+    );
   const items = data.items.filter(({ kind }) => kind === "testimonial");
   return (
     <>
       <PageHeader
         title="Testimonials"
-        lead="They appear in the testimonials section of the home page. You can move or rename it in Sections."
+        lead="Send your review link to students and clients. Their words wait here, hidden, until you show them on the site."
       >
+        <button type="button" className="btn btn-ghost" onClick={copyLink}>
+          <Copy className="h-4 w-4" aria-hidden="true" />
+          Copy the review link
+        </button>
         <AddButton onClick={() => setOpen({})}>Add</AddButton>
       </PageHeader>
       {items.length ? (
         <ItemList
           items={items}
           onOpen={setOpen}
-          describe={({ data: { name, text } }) => ({
+          describe={({ data: { name, text, isNew } }) => ({
             title: name,
             detail: text,
+            isNew,
           })}
         />
       ) : (
         <Empty>
-          No testimonials yet. Ask your students after the workshop: two
-          sentences are enough.
+          No testimonials yet. Copy your review link and send it to your
+          students and clients: two sentences are enough.
         </Empty>
       )}
       {open && <TestimonialEditor item={open} onClose={() => setOpen(null)} />}

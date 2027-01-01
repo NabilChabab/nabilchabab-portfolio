@@ -20,6 +20,7 @@ const Background3D = lazy(() =>
 const Admin = lazy(() => import("@/admin/Admin"));
 const FormPage = lazy(() => import("@/pages/FormPage"));
 const ProjectDetail = lazy(() => import("@/pages/ProjectDetail"));
+const Review = lazy(() => import("@/pages/Review"));
 const Series = lazy(() => import("@/pages/Series"));
 const SeriesPost = lazy(() => import("@/pages/SeriesPost"));
 const Training = lazy(() => import("@/pages/Training"));
@@ -62,6 +63,7 @@ function AppLayout() {
                 <Route path="/training" element={<Training />} />
                 <Route path="/chef-series" element={<Series />} />
                 <Route path="/chef-series/:slug" element={<SeriesPost />} />
+                <Route path="/review" element={<Review />} />
                 <Route path="/f/:slug" element={<FormPage />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>

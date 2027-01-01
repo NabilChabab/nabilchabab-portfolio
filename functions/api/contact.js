@@ -1,4 +1,4 @@
-import { database, saveAnswers } from "../../server/db.js";
+import { database, saveAnswers, saveReview } from "../../server/db.js";
 import {
   EMAIL,
   isSameSite,
@@ -53,6 +53,16 @@ const FORMS = {
       name: { label: "Name", max: 80 },
       contact: { label: "WhatsApp or email", max: 120 },
       message: { label: "Question", max: 1000, optional: true, long: true },
+    },
+  },
+  // Becomes a hidden testimonial, not a person
+  review: {
+    subject: (f) => `New review: ${f.name}`,
+    fields: {
+      name: { label: "Name", max: 80 },
+      role: { label: "Who", max: 120 },
+      text: { label: "Review", max: 1000, long: true },
+      consent: { label: "Can be shown", max: 3, options: ["yes"] },
     },
   },
 };
@@ -155,7 +165,7 @@ export const onRequest = async ({ request, env }) => {
     return reply(429, "limit");
   }
 
-  const contact = values[form.contact];
+  const contact = values[form.contact] ?? "";
   const answers = Object.entries(form.fields)
     .filter(([key]) => values[key])
     .map(([key, { label, long }]) => ({ label, value: values[key], long }));
@@ -163,13 +173,15 @@ export const onRequest = async ({ request, env }) => {
   const [saved, sent] = await Promise.all([
     db &&
       attempt("Saving", () =>
-        saveAnswers(db, {
-          type: form.type,
-          name: values.name,
-          contact,
-          form: form.title,
-          answers,
-        }),
+        form === FORMS.review
+          ? saveReview(db, values)
+          : saveAnswers(db, {
+              type: form.type,
+              name: values.name,
+              contact,
+              form: form.title,
+              answers,
+            }),
       ),
     attempt("Email", () =>
       sendToMe(env, {

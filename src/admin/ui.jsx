@@ -187,7 +187,7 @@ export const ItemList = ({ items, onOpen, describe }) => {
   return (
     <ul className="admin-list">
       {items.map((item, index) => {
-        const { title, detail } = describe(item);
+        const { title, detail, isNew } = describe(item);
         return (
           <li key={item.id} className="flex items-center gap-2 pr-2 sm:pr-4">
             <button
@@ -196,8 +196,9 @@ export const ItemList = ({ items, onOpen, describe }) => {
               className="admin-row"
             >
               <span className="min-w-0 grow">
-                <span className="block truncate font-semibold text-fg">
-                  {title}
+                <span className="flex items-center gap-2 font-semibold text-fg">
+                  <span className="truncate">{title}</span>
+                  {isNew && <span className="admin-new">New</span>}
                 </span>
                 <span className="block truncate text-sm text-muted">
                   {detail}

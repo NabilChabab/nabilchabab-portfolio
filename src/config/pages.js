@@ -7,6 +7,11 @@ export const PAGES = {
     description:
       "1-to-1 online classes for students at OFPPT ISTA, ENSA, EMSI, CMC and EST: the basics, real projects, EFM exams, final project and internship.",
   },
+  "/review": {
+    title: "How was it? - Nabil Chabab",
+    description: "Worked or learned with me? Leave me a few words.",
+    image: "review",
+  },
   "/chef-series": {
     title: "Chef Series - Nabil Chabab",
     description:

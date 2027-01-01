@@ -12,8 +12,8 @@ const Overview = () => {
     (p) => p.type === "student" && p.status === "Active",
   );
   const paid = active.filter((p) => p.paid.includes(monthKey())).length;
-  const hidden = items.filter(
-    (item) => item.kind === "testimonial" && !item.published,
+  const reviews = items.filter(
+    (item) => item.kind === "testimonial" && item.data.isNew,
   ).length;
   const unread = count((p) => !p.seen);
 
@@ -61,13 +61,12 @@ const Overview = () => {
             paid.
           </li>
         )}
-        {hidden > 0 && (
+        {reviews > 0 && (
           <li>
             <Link to="/admin/testimonials" className="underline">
-              {hidden === 1 ? "1 testimonial is" : `${hidden} testimonials are`}{" "}
-              hidden
-            </Link>
-            .
+              {reviews === 1 ? "1 new review" : `${reviews} new reviews`}
+            </Link>{" "}
+            to read.
           </li>
         )}
       </ul>
