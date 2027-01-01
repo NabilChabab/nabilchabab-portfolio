@@ -210,7 +210,7 @@ export const projects = [
     small: small("leanwe"),
     problem:
       "IT services companies manage employees, absences, expenses, contracts and invoices every month. Separate tools for each one cost money and do not talk to each other.",
-    role: "I am a full-stack developer in the team: new features, automated tests, code reviews and refactoring.",
+    role: "I am a software engineer in the team: new features, automated tests, code reviews and refactoring.",
     features: [
       "Dashboards for finances, clients, people and missions",
       "Monthly timesheets, absences and expenses",

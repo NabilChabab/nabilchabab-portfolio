@@ -5,9 +5,9 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 const HOME = {
-  title: "Nabil Chabab - Software Developer Web & Mobile",
+  title: "Nabil Chabab - Software Engineer Web & Mobile",
   description:
-    "Nabil Chabab — Software Developer specializing in web & mobile applications. Based in Morocco.",
+    "Nabil Chabab — Software Engineer specializing in web & mobile applications. Based in Morocco.",
 };
 
 /** Title and description of a page, or null for the home page and unknown pages. */

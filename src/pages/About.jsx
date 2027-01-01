@@ -2,7 +2,7 @@ import { ScrollAnimation } from "@/components/ScrollAnimation";
 import profileImg from "@/assets/me-512.webp";
 
 const education = [
-  ["2023 – 2025", "Full-Stack Developer", "YouCode · UM6P"],
+  ["2023 – 2025", "Software Development (Web & Mobile)", "YouCode · UM6P"],
   [
     "2021 – 2023",
     "Specialized Technician, Digital Development",
@@ -36,7 +36,7 @@ const About = () => (
       <div>
         <ScrollAnimation className="mx-auto mt-10 max-w-2xl space-y-4 text-lg leading-relaxed text-muted-soft">
           <p>
-            I&apos;m Nabil, a software developer based in Morocco. I build a
+            I&apos;m Nabil, a software engineer based in Morocco. I build a
             product from start to finish: the API, the web app, the mobile app,
             and the release.
           </p>

@@ -4,7 +4,7 @@ import { ArrowRight, MapPin } from "lucide-react";
 const experiences = [
   {
     id: 1,
-    title: "Full-Stack Web Developer",
+    title: "Software Engineer",
     company: "Inventiv IT",
     location: "Hybrid",
     period: "May 2024 – Present",
@@ -21,7 +21,7 @@ const experiences = [
     title: "Web & Mobile Development Trainer",
     company: "Freelance",
     location: "Online",
-    period: "Nov 2023 – Dec 2026",
+    period: "Nov 2023 – Present",
     type: "Freelance",
     description: [
       "Created and delivered online courses in web development (HTML, CSS, JavaScript, PHP, Laravel, Vue.js)",
@@ -32,7 +32,7 @@ const experiences = [
   },
   {
     id: 3,
-    title: "Web & Mobile Developer Intern",
+    title: "Software Developer Intern",
     company: "TECH-57",
     location: "On-site",
     period: "Apr 2022 – Aug 2022",

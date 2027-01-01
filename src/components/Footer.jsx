@@ -40,7 +40,7 @@ const Footer = () => {
               <span className="text-xl font-bold text-fg">Nabil Chabab</span>
             </button>
             <p className="text-sm text-muted">
-              Software Developer, Web & Mobile, based in Morocco.
+              Software Engineer, Web & Mobile, based in Morocco.
             </p>
           </div>
 

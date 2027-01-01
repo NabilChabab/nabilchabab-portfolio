@@ -27,7 +27,7 @@ const Home = () => (
         Chabab
       </h1>
       <p className="mt-5 text-2xl font-semibold text-accent sm:text-3xl">
-        Software Developer, Web &amp; Mobile
+        Software Engineer, Web &amp; Mobile
       </p>
       <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted-soft">
         I cook web platforms, mobile apps and the APIs behind them. A lot of my
